@@ -2,7 +2,7 @@
 title: 'Share a folder between two computers on your local network'
 summary: 'Copy files between two computers on the same Wi-Fi network without a USB stick, email, or cloud upload.'
 category: tips
-publishDate: 2026-11-28
+publishDate: 2026-11-29
 seoTitle: 'Share folder between computers on local network'
 metaDescription: 'Share a folder between two computers on your own network using built-in tools. Copy files over Wi-Fi in minutes.'
 verification: researched

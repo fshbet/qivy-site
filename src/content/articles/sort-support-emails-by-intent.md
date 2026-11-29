@@ -2,7 +2,7 @@
 title: 'Sort support emails by intent using AI'
 summary: 'Use a structured prompt to categorise a pile of customer emails by what the user actually wants.'
 category: ai
-publishDate: 2026-11-27
+publishDate: 2026-11-29
 seoTitle: 'Sort support emails by intent with AI'
 metaDescription: 'Learn how to use an AI model to categorise customer support emails into actionable groups using structured prompts.'
 verification: researched

@@ -2,7 +2,7 @@
 title: 'Set a token budget for a job and stay inside it'
 summary: 'Learn how to use max_tokens to prevent AI models from generating overly long responses that waste money and time.'
 category: ai
-publishDate: 2026-11-26
+publishDate: 2026-11-29
 seoTitle: 'How to set an AI token budget (max_tokens)'
 metaDescription: 'Stop AI models from rambling. Use max_tokens to control response length and keep your API costs predictable.'
 verification: researched

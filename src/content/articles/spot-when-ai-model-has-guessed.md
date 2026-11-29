@@ -2,7 +2,7 @@
 title: 'Spot when an AI model has guessed rather than answered'
 summary: 'Learn the checks that separate an evidenced answer from a confident guess before you act on AI output.'
 category: ai
-publishDate: 2026-11-28
+publishDate: 2026-11-29
 seoTitle: 'Spot when an AI model has guessed rather than answered'
 metaDescription: 'Spot the difference between an evidenced answer and a confident guess from an AI model, then verify before you act.'
 verification: researched
