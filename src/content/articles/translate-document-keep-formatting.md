@@ -2,7 +2,7 @@
 title: 'Translate a document and keep its formatting'
 summary: 'Upload a PDF, Word or PowerPoint file to a translator and download it in another language without losing headings, tables or layout.'
 category: ai
-publishDate: 2026-11-28
+publishDate: 2026-11-30
 seoTitle: 'Translate a document and keep its formatting'
 metaDescription: 'Translate PDFs, Word files and PowerPoints with AI while keeping headings, tables and page layout intact. Step by step, no coding.'
 verification: researched

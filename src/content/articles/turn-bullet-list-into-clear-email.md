@@ -2,7 +2,7 @@
 title: 'Turn a rough bullet list into a clear email'
 summary: 'Turn rough notes into a polite, structured email using an AI chat in under two minutes.'
 category: ai
-publishDate: 2026-11-26
+publishDate: 2026-11-30
 seoTitle: 'Turn rough bullets into a clear email'
 metaDescription: 'Use an AI assistant to turn messy bullet points into a polite email with a clear subject line and one next step.'
 verification: researched

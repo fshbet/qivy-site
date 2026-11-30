@@ -2,7 +2,7 @@
 title: 'Turn your commit history into draft release notes'
 summary: 'Pull your Git commit log and ask an AI to turn it into readable release notes in minutes.'
 category: ai
-publishDate: 2026-11-24
+publishDate: 2026-11-30
 seoTitle: 'Create release notes from commit history with AI'
 metaDescription: 'Generate draft release notes from your Git commit history using a simple terminal command and an AI chat.'
 verification: researched

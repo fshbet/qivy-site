@@ -2,7 +2,7 @@
 title: 'Turn a long voice note into a list of tasks'
 summary: 'Turn spoken recordings into an actionable task list using transcription and a simple AI prompt.'
 category: ai
-publishDate: 2026-11-25
+publishDate: 2026-11-30
 seoTitle: 'Turn a voice note into a task list'
 metaDescription: 'Learn how to transcribe a long voice note and use an AI prompt to extract tasks, owners and deadlines into one list.'
 verification: researched

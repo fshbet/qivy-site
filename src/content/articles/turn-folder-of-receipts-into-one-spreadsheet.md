@@ -2,7 +2,7 @@
 title: 'Turn a folder of receipts into one spreadsheet'
 summary: 'Use a vision-capable AI to read all your receipt images at once and export them into a single spreadsheet you can total and sort.'
 category: automation
-publishDate: 2026-11-23
+publishDate: 2026-11-30
 seoTitle: 'Turn receipts into one spreadsheet'
 metaDescription: 'Turn a folder of receipt images into one spreadsheet with date, merchant, total and tax for each receipt.'
 verification: researched
