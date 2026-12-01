@@ -2,7 +2,7 @@
 title: 'Write the test first and let the AI write the code'
 summary: 'Write a failing test before you ask an AI to write code, so you know exactly when it is finished.'
 category: ai
-publishDate: 2026-11-28
+publishDate: 2026-12-01
 seoTitle: 'Write the test first and let AI write the code'
 metaDescription: 'Write a failing test first, then ask your AI coding assistant to make it pass. A practical test-first workflow for AI-generated code.'
 verification: researched

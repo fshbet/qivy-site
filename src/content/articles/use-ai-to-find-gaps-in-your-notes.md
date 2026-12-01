@@ -2,7 +2,7 @@
 title: 'Use an AI model to find gaps in your notes'
 summary: 'Paste your notes into an AI chat and use a prompt to spot missing topics, unanswered questions, and unclear actions before you need them.'
 category: ai
-publishDate: 2026-11-27
+publishDate: 2026-12-01
 seoTitle: 'Find gaps in your notes with an AI model'
 metaDescription: 'Use an AI model to read your notes and list what is missing: unexplained topics, unanswered questions, and actions without an owner.'
 verification: researched

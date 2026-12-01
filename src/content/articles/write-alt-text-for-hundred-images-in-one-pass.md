@@ -2,7 +2,7 @@
 title: 'Write alt text for a hundred images in one pass'
 summary: 'Use a vision AI model and a short script to generate alt text for an entire folder of images at once, then save the results to a CSV file.'
 category: ai
-publishDate: 2026-11-24
+publishDate: 2026-12-01
 seoTitle: 'Batch write alt text for 100 images with AI'
 metaDescription: 'Generate alt text for a folder of images in one pass using a vision model and a simple Python script. Saves results to CSV.'
 verification: researched
