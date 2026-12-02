@@ -187,6 +187,15 @@ p {
   font-size: var(--fs-lg);
   line-height: 1.75;
   color: var(--text-2);
+  /* Articles are written by a model and carry URLs, registry keys and file
+   * paths in plain prose, any of which is one unbreakable word. A 42-character
+   * URL in a list item pushed /tips/get-clipboard-history-back-after-restart/
+   * 63px past a 320px viewport and failed the deploy -- measured, not
+   * hypothetical. Inline code and pre already handle their own overflow; this
+   * is for the text around them. break-word rather than anywhere: it only
+   * breaks a word that cannot fit a line on its own, so ordinary prose wraps
+   * exactly as before. */
+  overflow-wrap: break-word;
 }
 
 .prose > * + * {
