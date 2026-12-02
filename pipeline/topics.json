@@ -2,46 +2,6 @@
   "note": "The drafting queue, in the repo so the workflow needs no database and no Cloudflare token. Oldest first is next up. Dedup history is NOT mirrored here: it is read from src/content/articles/*.md, which is the only place that cannot drift out of step with what is actually published. Topics are anchored to tools whose canonical documentation has sat at the same URL for years — Python's stdlib, git, ffmpeg, SQLite, jq, pandoc, PowerShell and Microsoft Learn — because the previous batch lost 13 drafts to documentation URLs the model invented or that had moved, and every one of those was about a product's current features rather than a stable tool. Categories are ai/automation/tips only: CONTENT_STRATEGY puts Maker at 0% of the homepage as a legacy archive, so the queue does not grow it. Interleaved so a day's five articles are not all from one section.",
   "queue": [
     {
-      "category": "ai",
-      "topic": "Give a model the code as well as the error it printed"
-    },
-    {
-      "category": "automation",
-      "topic": "Load a CSV into SQLite and query it instead of scrolling"
-    },
-    {
-      "category": "ai",
-      "topic": "Ask for three options and choose, instead of one answer"
-    },
-    {
-      "category": "tips",
-      "topic": "Find which program is holding a file you cannot delete"
-    },
-    {
-      "category": "ai",
-      "topic": "Show a model what you do not want, not just what you want"
-    },
-    {
-      "category": "automation",
-      "topic": "Strip the audio out of a video in one command"
-    },
-    {
-      "category": "ai",
-      "topic": "Hand a model your table layout before you ask about the data"
-    },
-    {
-      "category": "ai",
-      "topic": "Stop an assistant editing code you did not ask it to touch"
-    },
-    {
-      "category": "automation",
-      "topic": "Delete files older than thirty days without deleting the wrong ones"
-    },
-    {
-      "category": "ai",
-      "topic": "Ask for the working so you can check the arithmetic"
-    },
-    {
       "category": "tips",
       "topic": "Reopen the browser tab you closed by accident"
     },
