@@ -3,46 +3,6 @@
   "queue": [
     {
       "category": "ai",
-      "topic": "Have a model explain what each setting in a config file does"
-    },
-    {
-      "category": "ai",
-      "topic": "Get a model to write the migration for a schema change"
-    },
-    {
-      "category": "automation",
-      "topic": "Put a timestamp on every line your script prints"
-    },
-    {
-      "category": "ai",
-      "topic": "Stop a model shortening a list you asked for in full"
-    },
-    {
-      "category": "tips",
-      "topic": "See which startup programs are slowing your boot"
-    },
-    {
-      "category": "ai",
-      "topic": "Find the one row that breaks an import"
-    },
-    {
-      "category": "automation",
-      "topic": "Join two spreadsheets on a shared column without a database"
-    },
-    {
-      "category": "ai",
-      "topic": "Summarise a thread by what was decided, not by message"
-    },
-    {
-      "category": "ai",
-      "topic": "Split one expensive prompt into two cheaper calls"
-    },
-    {
-      "category": "automation",
-      "topic": "Give a script a settings file instead of editing the script"
-    },
-    {
-      "category": "ai",
       "topic": "Ask a model to flag every claim in your draft that needs a source"
     },
     {
