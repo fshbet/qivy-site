@@ -2,46 +2,6 @@
   "note": "The drafting queue, in the repo so the workflow needs no database and no Cloudflare token. Oldest first is next up. Dedup history is NOT mirrored here: it is read from src/content/articles/*.md, which is the only place that cannot drift out of step with what is actually published. Topics are anchored to tools whose canonical documentation has sat at the same URL for years — Python's stdlib, git, ffmpeg, SQLite, jq, pandoc, PowerShell and Microsoft Learn — because the previous batch lost 13 drafts to documentation URLs the model invented or that had moved, and every one of those was about a product's current features rather than a stable tool. Categories are ai/automation/tips only: CONTENT_STRATEGY puts Maker at 0% of the homepage as a legacy archive, so the queue does not grow it. Interleaved so a day's five articles are not all from one section.",
   "queue": [
     {
-      "category": "ai",
-      "topic": "Ask a model to flag every claim in your draft that needs a source"
-    },
-    {
-      "category": "tips",
-      "topic": "Capture one window instead of the whole screen"
-    },
-    {
-      "category": "ai",
-      "topic": "Turn a changelog into an upgrade checklist"
-    },
-    {
-      "category": "automation",
-      "topic": "Retry a network call with a wait that grows each time"
-    },
-    {
-      "category": "ai",
-      "topic": "Have a model read a licence and say what it forbids"
-    },
-    {
-      "category": "ai",
-      "topic": "Write the docstring from the function body"
-    },
-    {
-      "category": "automation",
-      "topic": "Export every table in a database to its own CSV"
-    },
-    {
-      "category": "ai",
-      "topic": "Keep a model from renaming your variables"
-    },
-    {
-      "category": "tips",
-      "topic": "Search your command history instead of pressing up forty times"
-    },
-    {
-      "category": "ai",
-      "topic": "Rewrite the same answer for a different reader"
-    },
-    {
       "category": "automation",
       "topic": "Add a progress line to a script that takes minutes"
     },
