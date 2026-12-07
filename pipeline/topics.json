@@ -3,46 +3,6 @@
   "queue": [
     {
       "category": "automation",
-      "topic": "Add a progress line to a script that takes minutes"
-    },
-    {
-      "category": "ai",
-      "topic": "Ask which units a number is in, then check them"
-    },
-    {
-      "category": "ai",
-      "topic": "Use a model to write test data that breaks your validation"
-    },
-    {
-      "category": "automation",
-      "topic": "Extract a single page out of a PDF"
-    },
-    {
-      "category": "ai",
-      "topic": "Have a model explain why a database query is slow"
-    },
-    {
-      "category": "tips",
-      "topic": "Show file extensions, and why hiding them is a security problem"
-    },
-    {
-      "category": "ai",
-      "topic": "Review your own diff with a model for what you cannot see"
-    },
-    {
-      "category": "automation",
-      "topic": "Rotate and rename photos by the date they were taken"
-    },
-    {
-      "category": "ai",
-      "topic": "Find the paragraph a long document repeats twice"
-    },
-    {
-      "category": "ai",
-      "topic": "Ask a model to check a form for wording people misread"
-    },
-    {
-      "category": "automation",
       "topic": "Send a file to another machine on your desk without a USB stick"
     },
     {
