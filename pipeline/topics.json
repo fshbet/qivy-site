@@ -2,46 +2,6 @@
   "note": "The drafting queue, in the repo so the workflow needs no database and no Cloudflare token. Oldest first is next up. Dedup history is NOT mirrored here: it is read from src/content/articles/*.md, which is the only place that cannot drift out of step with what is actually published. Topics are anchored to tools whose canonical documentation has sat at the same URL for years — Python's stdlib, git, ffmpeg, SQLite, jq, pandoc, PowerShell and Microsoft Learn — because the previous batch lost 13 drafts to documentation URLs the model invented or that had moved, and every one of those was about a product's current features rather than a stable tool. Categories are ai/automation/tips only: CONTENT_STRATEGY puts Maker at 0% of the homepage as a legacy archive, so the queue does not grow it. Interleaved so a day's five articles are not all from one section.",
   "queue": [
     {
-      "category": "automation",
-      "topic": "Send a file to another machine on your desk without a USB stick"
-    },
-    {
-      "category": "ai",
-      "topic": "Rank a to-do list by what unblocks someone else"
-    },
-    {
-      "category": "tips",
-      "topic": "Measure what is actually using your internet connection"
-    },
-    {
-      "category": "ai",
-      "topic": "Start a fresh chat per task instead of one that never ends"
-    },
-    {
-      "category": "automation",
-      "topic": "Count the rows in a hundred CSVs without opening one"
-    },
-    {
-      "category": "ai",
-      "topic": "Read an error message written in a language you do not speak"
-    },
-    {
-      "category": "ai",
-      "topic": "Write a glossary entry for every term a document assumes"
-    },
-    {
-      "category": "automation",
-      "topic": "Record which versions a script run actually used"
-    },
-    {
-      "category": "ai",
-      "topic": "Time how long an answer takes before you build on it"
-    },
-    {
-      "category": "tips",
-      "topic": "Keep one window on top of all the others"
-    },
-    {
       "category": "ai",
       "topic": "Work out what a configuration change actually changed"
     },
