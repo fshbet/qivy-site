@@ -2,7 +2,7 @@
 title: 'Rename and rotate photos using the date they were taken'
 summary: 'Rename every photo in a folder using the date it was taken, and rotate sideways shots upright, with free command-line tools.'
 category: automation
-publishDate: 2026-12-07
+publishDate: 2026-12-09
 seoTitle: 'Rename and rotate photos by date taken'
 metaDescription: 'Batch rename photos by their capture date and auto-rotate sideways images using ExifTool and ImageMagick. Step-by-step commands for Windows, Mac and Linux.'
 verification: researched

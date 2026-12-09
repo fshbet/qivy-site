@@ -2,7 +2,7 @@
 title: 'Review your own diff with a model for what you cannot see'
 summary: 'Paste your git diff into an AI model and ask it to spot edge cases and missing error handling before you commit.'
 category: ai
-publishDate: 2026-12-07
+publishDate: 2026-12-09
 seoTitle: 'Review your own diff with an AI model'
 metaDescription: 'Paste your git diff into an AI model and ask it to spot edge cases and missing error handling before you commit.'
 verification: researched

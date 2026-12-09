@@ -1,45 +1,4 @@
 {
   "note": "The drafting queue, in the repo so the workflow needs no database and no Cloudflare token. Oldest first is next up. Dedup history is NOT mirrored here: it is read from src/content/articles/*.md, which is the only place that cannot drift out of step with what is actually published. Topics are anchored to tools whose canonical documentation has sat at the same URL for years — Python's stdlib, git, ffmpeg, SQLite, jq, pandoc, PowerShell and Microsoft Learn — because the previous batch lost 13 drafts to documentation URLs the model invented or that had moved, and every one of those was about a product's current features rather than a stable tool. Categories are ai/automation/tips only: CONTENT_STRATEGY puts Maker at 0% of the homepage as a legacy archive, so the queue does not grow it. Interleaved so a day's five articles are not all from one section.",
-  "queue": [
-    {
-      "category": "ai",
-      "topic": "Work out what a configuration change actually changed"
-    },
-    {
-      "category": "automation",
-      "topic": "Build the commands to run from a column of values"
-    },
-    {
-      "category": "ai",
-      "topic": "Name files from what is inside them"
-    },
-    {
-      "category": "ai",
-      "topic": "Put two models on the same question and compare the answers"
-    },
-    {
-      "category": "automation",
-      "topic": "Zip and date a folder on a schedule"
-    },
-    {
-      "category": "tips",
-      "topic": "Find a file you saved and cannot remember where"
-    },
-    {
-      "category": "automation",
-      "topic": "Check a site is reachable and tell you the moment it is not"
-    },
-    {
-      "category": "automation",
-      "topic": "Trim the silence off the start of a recording"
-    },
-    {
-      "category": "automation",
-      "topic": "Make one script run on Windows and Linux unchanged"
-    },
-    {
-      "category": "tips",
-      "topic": "Stop a program launching every time you log in"
-    }
-  ]
+  "queue": []
 }
