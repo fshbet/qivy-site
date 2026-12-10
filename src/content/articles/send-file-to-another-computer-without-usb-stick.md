@@ -2,7 +2,7 @@
 title: 'Send a file to another computer on your desk without a USB stick'
 summary: 'Move a file to the computer next to you using your network and a built-in tool—no USB stick, email, or cloud account needed.'
 category: automation
-publishDate: 2026-12-08
+publishDate: 2026-12-10
 seoTitle: 'Send a file to another computer without a USB stick'
 metaDescription: 'Share a file between two computers on the same desk using Python''s built-in web server. No USB stick, email, or cloud upload required.'
 verification: researched

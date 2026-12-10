@@ -2,7 +2,7 @@
 title: 'Time your AI responses before building complex prompts'
 summary: 'Learn how to measure the time an AI takes to answer so you can decide if a prompt is too complex for your workflow.'
 category: ai
-publishDate: 2026-12-08
+publishDate: 2026-12-10
 seoTitle: 'How to time AI response latency'
 metaDescription: 'Measure how long an AI takes to respond. Use this data to optimize prompts and choose the right model for your automation.'
 verification: researched

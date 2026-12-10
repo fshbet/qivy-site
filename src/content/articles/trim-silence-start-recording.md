@@ -2,7 +2,7 @@
 title: 'Trim silence off the start of a recording'
 summary: 'Remove dead air from the start of an audio file automatically with FFmpeg.'
 category: automation
-publishDate: 2026-12-09
+publishDate: 2026-12-10
 seoTitle: 'Trim silence from the start of a recording'
 metaDescription: 'Remove the silence from the start of a recording automatically using FFmpeg.'
 verification: researched

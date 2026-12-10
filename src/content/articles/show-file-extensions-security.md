@@ -2,7 +2,7 @@
 title: 'Show file extensions, and why hiding them is a security problem'
 summary: 'Windows hides file extensions by default, so a program can pretend to be a document; learn how to show extensions and why it keeps you safer.'
 category: tips
-publishDate: 2026-12-07
+publishDate: 2026-12-10
 seoTitle: 'Show file extensions to spot disguised files'
 metaDescription: 'Windows hides file extensions by default. Here is how to show them in File Explorer and why hidden extensions let malicious files pose as documents.'
 verification: researched

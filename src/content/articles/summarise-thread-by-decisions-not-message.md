@@ -2,7 +2,7 @@
 title: 'Summarise a thread by decisions, not by message'
 summary: 'Ask your AI to sum up a chat or email thread by what was agreed, who owns it, and what is still open, instead of retelling every message.'
 category: ai
-publishDate: 2026-12-05
+publishDate: 2026-12-10
 seoTitle: 'Summarise a thread by decisions, not message'
 metaDescription: 'Paste a long chat or email thread into an AI and get a summary grouped by decisions, owners, and open questions instead of message order.'
 verification: researched
