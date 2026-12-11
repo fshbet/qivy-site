@@ -2,7 +2,7 @@
 title: 'Turn a vague bug report into steps you can follow'
 summary: 'Use an AI assistant to turn a one-line bug report into numbered reproduction steps that anyone can follow.'
 category: ai
-publishDate: 2026-12-04
+publishDate: 2026-12-11
 seoTitle: 'Turn vague bug reports into reproduction steps'
 metaDescription: 'Turn a vague user bug report into exact steps to reproduce it using an AI assistant. No guessing, no wasted time.'
 verification: researched

@@ -2,7 +2,7 @@
 title: 'Write a Git commit message from the diff'
 summary: 'Turn your Git diff into a commit message with AI, then review and commit in minutes.'
 category: ai
-publishDate: 2026-12-04
+publishDate: 2026-12-11
 seoTitle: 'Write a Git commit message from the diff'
 metaDescription: 'Draft a commit message from your git diff using AI, then review and commit. Step-by-step with real commands.'
 verification: researched

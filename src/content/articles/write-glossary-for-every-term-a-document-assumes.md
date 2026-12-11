@@ -2,7 +2,7 @@
 title: 'Write a glossary for every term a document assumes'
 summary: 'Ask your AI to list every term a document assumes you know, and turn them into a plain-language glossary you can keep beside the text.'
 category: ai
-publishDate: 2026-12-08
+publishDate: 2026-12-11
 seoTitle: 'Glossary for every term a document assumes'
 metaDescription: 'Ask an AI assistant to spot assumed terms in any document and write plain-language glossary entries, so you never lose the meaning to jargon.'
 verification: researched

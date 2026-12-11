@@ -2,7 +2,7 @@
 title: 'Write the docstring from the function body'
 summary: 'Turn an existing function into self-explaining code by asking an AI to write its docstring from the body.'
 category: ai
-publishDate: 2026-12-06
+publishDate: 2026-12-11
 seoTitle: 'Write a docstring from a function body using AI'
 metaDescription: 'Paste a function body into an AI assistant and get a docstring that explains what the code does, its arguments and its return value.'
 verification: researched

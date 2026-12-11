@@ -2,7 +2,7 @@
 title: 'Turn a changelog into an upgrade checklist'
 summary: 'Turn a software changelog into a practical upgrade checklist using AI so you know what to fix before moving to the next version.'
 category: ai
-publishDate: 2026-12-06
+publishDate: 2026-12-11
 seoTitle: 'Turn a changelog into an upgrade checklist'
 metaDescription: 'Convert a software changelog into an upgrade checklist with AI. Step-by-step guide for checking security, breaking changes and new features before you release.'
 verification: researched
