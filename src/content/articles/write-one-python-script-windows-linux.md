@@ -2,7 +2,7 @@
 title: 'Write one Python script that runs on Windows and Linux without changes'
 summary: 'Use Python’s pathlib to handle folder paths so the same script file works on Windows and Linux.'
 category: automation
-publishDate: 2026-12-09
+publishDate: 2026-12-12
 seoTitle: 'One Python script Windows Linux unchanged'
 metaDescription: 'Write a single Python script that runs unchanged on Windows and Linux by using pathlib for paths and avoiding OS-specific commands.'
 verification: researched

@@ -2,7 +2,7 @@
 title: 'Zip and date a folder on a schedule'
 summary: 'Use Windows Task Scheduler and PowerShell to zip a folder and add today''s date to the filename, automatically.'
 category: automation
-publishDate: 2026-12-09
+publishDate: 2026-12-12
 seoTitle: 'Zip and date a folder on a schedule'
 metaDescription: 'Automatically zip a dated copy of a folder using PowerShell and Windows Task Scheduler. Step-by-step, no extra software.'
 verification: researched
