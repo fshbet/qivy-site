@@ -49,6 +49,6 @@ Reference: [rm invocation](https://www.gnu.org/software/coreutils/manual/html_no
 
 ## Expected result
 Run `df -h` again. The Use percentage should be lower. You should see several gigabytes of free space. If the disk is still full, look for hidden folders (folders that do not appear in a normal file list) with:
-`du -sh .* | sort -hr`
+`du -sh .[!.]* | sort -hr`
 
 You now know which folders to empty and which to leave alone.

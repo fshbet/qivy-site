@@ -32,10 +32,12 @@ Reference: [System message](https://platform.openai.com/docs/guides/chat-complet
 ## If you are calling an API
 Send the instruction as a `system` message, not only as a `user` message. The model treats `system` messages as standing rules for the whole conversation.
 
+```json
 {
   "role": "system",
   "content": "Answer directly. Do not add a preamble, greeting, or conversational filler. Start with the answer itself."
 }
+```
 
 Then send your question as a `user` message in the same call.
 

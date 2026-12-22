@@ -9,7 +9,7 @@ verification: researched
 sources:
   - 'https://pypdf.readthedocs.io/en/stable/'
   - 'https://docs.python.org/3/library/pathlib.html'
-  - 'https://www.gnu.org/software/cron/manual/cron.html'
+  - 'https://man7.org/linux/man-pages/man5/crontab.5.html'
   - 'https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page'
 tags:
   - 'automation'
@@ -106,7 +106,7 @@ Open `crontab -e` and add a line such as:
 
 This runs the script every Monday at 9 a.m. `cron` is the built-in scheduler on Linux and macOS.
 
-Reference: [GNU cron manual](https://www.gnu.org/software/cron/manual/cron.html)
+Reference: [crontab manual page](https://man7.org/linux/man-pages/man5/crontab.5.html)
 
 ## Schedule it on Windows
 Open Task Scheduler and create a basic task that runs `python.exe` with the script path as an argument. Choose a weekly or monthly trigger.

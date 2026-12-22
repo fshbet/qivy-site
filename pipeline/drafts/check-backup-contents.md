@@ -49,10 +49,10 @@ Reference: [GNU tar manual — listing archive contents](https://www.gnu.org/sof
 Count how many files the archive lists:
 
 ```
-tar -tzf backup.tar.gz | wc -l
+tar -tzf backup.tar.gz | grep -v '/$' | wc -l
 ```
 
-wc counts lines. Since tar prints one file per line, this is the file count.
+tar prints one item per line, and folders end with a slash. `grep -v '/$'` leaves the folders out, and wc counts the lines that remain. That is the file count.
 
 Now count the files in the folder you backed up:
 

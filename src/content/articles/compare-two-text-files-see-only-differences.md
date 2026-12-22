@@ -7,7 +7,7 @@ seoTitle: 'Compare two text files and see only what differs'
 metaDescription: 'Use diff on Mac or Linux, fc in Command Prompt, or Compare-Object in PowerShell to see exactly what changed between two text files.'
 verification: researched
 sources:
-  - 'https://www.gnu.org/software/coreutils/manual/html_node/diff-invocation.html'
+  - 'https://www.gnu.org/software/diffutils/manual/html_node/Invoking-diff.html'
   - 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fc'
   - 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/compare-object'
 tags:
@@ -26,7 +26,7 @@ You have two text files that look almost the same. You need to know what changed
 3. Type `diff file1.txt file2.txt` and press Enter. If a file name has spaces, wrap it in quotes: `diff "my notes.txt" "my notes old.txt"`.
 4. Read the output. A line starting with `<` exists only in the first file. A line starting with `>` exists only in the second file. The numbers at the start are line numbers.
 
-Reference: [diff invocation](https://www.gnu.org/software/coreutils/manual/html_node/diff-invocation.html)
+Reference: [Invoking diff](https://www.gnu.org/software/diffutils/manual/html_node/Invoking-diff.html)
 
 ## Use fc in Windows Command Prompt
 `fc` stands for file compare. It prints only the parts of the two files that differ, so you do not have to read both files in full.

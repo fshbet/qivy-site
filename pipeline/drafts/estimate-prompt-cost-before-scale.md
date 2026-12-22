@@ -27,16 +27,16 @@ pip install tiktoken
 python3 -c "import tiktoken; enc = tiktoken.get_encoding('cl100k_base'); print(len(enc.encode('YOUR PROMPT HERE')))"
 ```
 
-Replace `YOUR PROMPT HERE` with your actual prompt, keeping the quotes. The number that prints is your input token count.
+Replace `YOUR PROMPT HERE` with your actual prompt, keeping the quotes. The number that prints is a close estimate of your input token count. Newer models may split text slightly differently.
 
 It works like checking the price of one brick before you order a thousand for a wall.
 
 Reference: [OpenAI platform docs](https://platform.openai.com/docs/overview)
 
 ## Find the price for your model
-Each model has its own price. It is usually quoted per million input tokens. Some providers also charge differently for input and output tokens. You only need the input price for this check.
+Each model has its own price. It is usually quoted per million input tokens. Most providers also charge for output tokens, which are the words the model writes back, and often at a higher price. You need both prices.
 
-Open your provider’s pricing page and find the row for your model. Note the price per million input tokens. Do not guess the price from memory or from a third-party site.
+Open your provider’s pricing page and find the row for your model. Note the price per million input tokens and per million output tokens. Do not guess the price from memory or from a third-party site.
 
 Reference: [OpenAI API pricing](https://openai.com/api/pricing/)
 
@@ -45,7 +45,9 @@ Use this formula:
 
 cost = (prompt tokens × number of runs × price per million tokens) ÷ 1,000,000
 
-Substitute the token count from the previous step, the number of times you plan to run the prompt, and the price per million input tokens from the pricing page. The result is your estimated cost in the provider’s currency.
+Substitute the token count from the previous step, the number of times you plan to run the prompt, and the price per million input tokens from the pricing page. The result is the cost of sending the prompts.
+
+Now do the same for the answers. Run the prompt two or three times, count the tokens in a typical reply, and use the output price in the same formula. Add the two results together.
 
 Prices change between models and providers, so always use the current figure from the official page.
 

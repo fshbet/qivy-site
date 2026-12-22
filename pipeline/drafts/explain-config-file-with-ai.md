@@ -19,7 +19,7 @@ A config file is a text file that tells a program how to behave. It contains set
 ## Paste the whole file into the chat
 
 1. Open the config file in a text editor such as Notepad, TextEdit or VS Code.
-2. Copy everything in the file.
+2. Copy everything in the file. Before you paste it anywhere, replace every password, API key and token with a word such as `REMOVED`. Config files often hold these, and an AI chat is not a safe place for them.
 3. Start a new chat with your AI model.
 4. Paste the file contents into the message box.
 

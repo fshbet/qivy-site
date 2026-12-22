@@ -94,6 +94,11 @@ const MODEL_TIMEOUT_MS = 150_000;
 // reason to fail a run, only a reason to say the link was unreachable.
 const SOURCE_TIMEOUT_MS = 10_000;
 
+// gnu.org answers 403 to a request that does not say what it is, for real
+// pages and invented ones alike. That held nine good drafts and let four dead
+// citations onto the site. Named, it answers 200 and 404 like anyone else.
+const SOURCE_HEADERS = { 'User-Agent': 'Mozilla/5.0 (compatible; link-check/1.0)' };
+
 // Tried in order when one errors — OpenRouter does the failing over itself,
 // so there is no retry loop here. Every entry is zero-priced and supports
 // response_format, checked against /api/v1/models on 2026-11-08.
@@ -310,18 +315,66 @@ export async function callModel({ apiKey, model, topic, category, existingTitles
 // prompting then publishes with its examples gutted — and it looks correct
 // in the draft box, because that is a textarea showing the source.
 // Fenced and inline code are escaped properly, so only unfenced tags matter.
-/** Everything outside a code fence — where markdown passes HTML through. */
+/**
+ * Everything outside a code fence — where markdown passes HTML through.
+ *
+ * Read line by line, the way the site's markdown engine does. A regex pairing
+ * up backticks calls things fences that are not (indented under a paragraph,
+ * mid-sentence, inside an HTML block), and whatever sits between them then
+ * reaches the page live while every check below sees nothing.
+ */
 export function stripFences(body) {
-  return body
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/~~~[\s\S]*?~~~/g, ' ')
-    .replace(/`[^`\n]*`/g, ' ');
+  const out = [];
+  let lists = []; // content column of each open list item
+  let fence = null;
+  let quoted = false;
+  let html = false; // inside an HTML block, which only a blank line ends
+
+  for (const raw of body.replace(/\r\n?/g, '\n').replace(/\t/g, '    ').split('\n')) {
+    const line = raw.replace(/^(?: {0,3}> ?)+/, '');
+    if (quoted !== (line !== raw)) {
+      quoted = !quoted;
+      fence = null;
+      lists = [];
+      html = false;
+    }
+    const blank = !line.trim();
+    const indent = line.search(/\S|$/);
+
+    if (fence && !blank && indent < fence.column) fence = null; // its list item ended
+    if (fence) {
+      const close = line.match(/^ *(`+|~+) *$/);
+      if (close && indent < fence.column + 4 && close[1].startsWith(fence.mark)) fence = null;
+      continue;
+    }
+
+    if (blank) html = false;
+    else lists = lists.filter((column) => indent >= column);
+    let rest = line;
+    for (let m; !html && (m = rest.match(/^( *)(?:[-*+]|\d{1,9}[.)])( +)(?=\S)/)); ) {
+      if (m[1].length >= (lists.at(-1) ?? 0) + 4) break;
+      lists.push(m[0].length);
+      rest = ' '.repeat(m[0].length) + rest.slice(m[0].length);
+    }
+    const column = lists.at(-1) ?? 0;
+    const open = rest.match(/^( *)(`{3,}(?=[^`]*$)|~{3,})/);
+    if (!html && open && open[1].length < column + 4) {
+      fence = { mark: open[2], column };
+      out.push('');
+      continue;
+    }
+    if (/^ *<[a-zA-Z/!?]/.test(rest)) html = true;
+    out.push(raw);
+  }
+  // Inline code next. A backslash-escaped backtick does not open it.
+  return out.join('\n').replace(/(?<![\\`])(`+)(?!`)[^\n]*?(?<!`)\1(?!`)/g, ' ');
 }
 
 export function unfencedTags(body) {
-  const bare = stripFences(body);
   const found = new Set();
-  for (const [, tag] of bare.matchAll(/<\/?([a-zA-Z][a-zA-Z0-9-]*)\s*\/?>/g)) {
+  // Only the opening matters. Requiring a bare "<tag>" let every tag that
+  // carried an attribute through, which is all of the ones worth stopping.
+  for (const [, tag] of stripFences(body).matchAll(/<\/?([a-zA-Z][a-zA-Z0-9-]*)(?=[\s/>]|$)/g)) {
     found.add(tag.toLowerCase());
   }
   return [...found];
@@ -331,7 +384,7 @@ export function unfencedTags(body) {
 // code on qivy.in. Unfenced HTML in markdown is not escaped — it becomes
 // part of the page — so this is the difference between showing an example
 // and executing it.
-const DANGEROUS_TAGS = /^(script|iframe|object|embed|base|meta|link|form|style|svg)$/;
+const DANGEROUS_TAGS = /^(script|iframe|object|embed|base|meta|link|form|style|svg|pre|textarea)$/;
 
 /**
  * Reasons this markdown must not be published, if any.
@@ -347,9 +400,36 @@ export function dangerousHtml(markdown) {
   const bare = stripFences(markdown);
   // Matched only inside a real tag, so prose containing "only=" is not an
   // event handler and a sentence mentioning javascript: is not a link.
-  if (/<[a-zA-Z][^>]*\son[a-zA-Z]+\s*=/.test(bare)) found.add('an inline event handler');
+  if (/<[a-zA-Z][^>]*[\s/"']on[a-zA-Z]+\s*=/.test(bare)) found.add('an inline event handler');
   if (/(href|src)\s*=\s*["']?\s*javascript:/i.test(bare)) found.add('a javascript: URL');
+  // Attributes are where every raw-HTML trick lives, and quoting rules make
+  // them hopeless to police one by one. No article needs any, so refuse all.
+  for (const [, tag] of bare.matchAll(/<([a-zA-Z][a-zA-Z0-9-]*)[\s/]+[^\s/>]/g)) {
+    const name = tag.toLowerCase();
+    if (!DANGEROUS_TAGS.test(name)) found.add(`<${name}> with attributes`);
+  }
+  // A comment can hide the start of a fence, and an article has no use for one.
+  if (/<[!?]/.test(bare)) found.add('an HTML comment or declaration');
+  for (const url of linkTargets(bare)) {
+    if (!isSafeLink(url)) found.add(`an unsafe link (${url.slice(0, 40)})`);
+  }
   return [...found];
+}
+
+/** Where every markdown link, reference definition and <autolink> points. */
+function linkTargets(bare) {
+  return [
+    ...bare.matchAll(/\]\(\s*(?:<([^>\n]*)>|([^\s)]*))/g),
+    ...bare.matchAll(/^[ \t>]*\[[^\]\n]+\]:\s*(?:<([^>\n]*)>|(\S+))/gm),
+    ...bare.matchAll(/<([a-zA-Z][a-zA-Z0-9+.-]*:[^\s<>]*)>/g),
+  ].map((m) => m[1] ?? m[2] ?? '');
+}
+
+// An allowlist, not a list of bad schemes. Without a known scheme the part
+// before the first / ? # must hold no ":" -- nor "&", "\" or "%", which can
+// spell one -- so "javascript&#58;" is no better than "javascript:".
+function isSafeLink(url) {
+  return /^(https?:\/\/|mailto:)/i.test(url) || /^[^:&\\%]*([/?#]|$)/.test(url);
 }
 
 // ─── Validation ─────────────────────────────────────────────────────────
@@ -367,9 +447,36 @@ export function dangerousHtml(markdown) {
 //
 // The cost of reading prose only: "# I tested this" in a code comment is no
 // longer caught. Worth it -- that is rare, and the false positive was daily.
-const FIRST_PERSON_PRONOUN = /\b(I|I've|I'm|I'd) /g;
-const FIRST_PERSON_CLAIM =
-  /\b(my |we tested|we ran|we benchmarked|in my experience|when i )/gi;
+//
+// Quoted text is judged separately. These articles teach prompting, so most
+// contain an example like "Here is what I want you to do", and holding those
+// diverted 17 good drafts and not one bad one. Inside quotation marks or a
+// blockquote only a claim to have DONE something counts; outside them, any
+// first person at all still does.
+//
+// Not pronouns: the flag in "curl -I" and the key in "Windows key and I".
+const FIRST_PERSON =
+  /(?<!-)(?<!\bkey (?:and|\+) )(?<!\+ ?)\bI(?:['’](?:ve|m|d|ll))?(?=\s)|\b[Mm]y(?=\s)|\b[Ww]hen i(?=\s)/g;
+const EXPERIENCE_CLAIM =
+  /\b(?:I|we)(?:['’]ve| have| had)?(?: \w+ly)? (?:tested|ran|used|tried|benchmarked|measured|timed|reviewed|found|noticed|spent)\b|\bin (?:my|our) (?:experience|tests?|testing)\b/gi;
+const QUOTED = [
+  /^[ \t]*>.*$/gm,
+  /“[^”]*”/g,
+  /(?<!\w)"(?=\S)(?:(?!\n\s*\n)[^"])*"(?!\w)/g,
+  /(?<!\w)'(?=\S)(?:(?!\n\s*\n)[\s\S])*?'(?!\w)/g,
+];
+
+/** Every phrase in this body that claims, or may claim, personal experience. */
+export function firstPersonHits(body) {
+  const prose = stripFences(body);
+  const unquoted = QUOTED.reduce((text, re) => text.replace(re, ' '), prose);
+  return [
+    ...new Set([
+      ...(prose.match(EXPERIENCE_CLAIM) || []),
+      ...(unquoted.match(FIRST_PERSON) || []),
+    ]),
+  ];
+}
 
 /**
  * Parse the model output and enforce the editorial rules.
@@ -442,16 +549,7 @@ export function validateDraft(raw, { category, topicSimilarity }) {
   }
 
   const body = String(a.body);
-  // Prose only: see the note on the patterns above.
-  const prose = stripFences(body);
-  const hits = [
-    ...new Set(
-      [
-        ...(prose.match(FIRST_PERSON_PRONOUN) || []),
-        ...(prose.match(FIRST_PERSON_CLAIM) || []),
-      ].map((h) => h.trim()),
-    ),
-  ];
+  const hits = firstPersonHits(body);
 
   const slug = String(a.slug)
     .toLowerCase()
@@ -587,12 +685,14 @@ export async function checkSources(sources, impl = fetch) {
         // fall back to GET before believing a failure.
         let res = await impl(url, {
           method: 'HEAD',
+          headers: SOURCE_HEADERS,
           redirect: 'follow',
           signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
         });
         if (res.status === 403 || res.status === 405 || res.status === 501) {
           res = await impl(url, {
             method: 'GET',
+            headers: SOURCE_HEADERS,
             redirect: 'follow',
             signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
           });

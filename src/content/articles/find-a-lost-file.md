@@ -8,7 +8,7 @@ metaDescription: 'Find a saved file you cannot locate using PowerShell, Terminal
 verification: researched
 sources:
   - 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem'
-  - 'https://www.gnu.org/software/findutils/manual/html_node/find_html/'
+  - 'https://man7.org/linux/man-pages/man1/find.1.html'
   - 'https://www.gnu.org/software/grep/manual/grep.html'
 tags:
   - 'find-file'
@@ -40,7 +40,7 @@ find ~ -iname "*invoice*"
 ```
 The `~` symbol means your home folder, the main folder for your user account. `iname` searches by name and ignores uppercase and lowercase letters.
 
-Reference: [find](https://www.gnu.org/software/findutils/manual/html_node/find_html/)
+Reference: [find](https://man7.org/linux/man-pages/man1/find.1.html)
 
 ## Search by words inside the file
 If you remember a phrase in the document, search for that phrase instead of the file name.

@@ -41,7 +41,7 @@ If your data is in Excel, save it as CSV first and paste the comma-separated tex
 ## What breaks a table for the model
 Merged cells cause trouble. When two cells are joined, the model sees one block of text and cannot tell which column it belongs to. Spaces alone also fail. You may line up columns with spaces in the chat box, but the model does not see fixed-width columns. It sees variable-width tokens.
 
-A screenshot of a table is worse unless the model has vision. Even then, it must turn the picture into text using optical character recognition, which can miss rows.
+A screenshot of a table is worse unless the model has vision. Even then, it can misread a number or miss a row.
 
 Reference: [What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 

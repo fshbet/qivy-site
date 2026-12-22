@@ -7,8 +7,8 @@ seoTitle: 'Type boilerplate text with two keystrokes'
 metaDescription: 'Learn how to create a text hotstring on Windows so a short code instantly expands into a full block of boilerplate text.'
 verification: researched
 sources:
-  - 'https://www.autohotkey.com/docs/Hotstrings.htm'
-  - 'https://www.autohotkey.com/docs/'
+  - 'https://www.autohotkey.com/docs/v2/Hotstrings.htm'
+  - 'https://www.autohotkey.com/docs/v2/'
 tags:
   - 'text-expansion'
   - 'autohotkey'
@@ -21,13 +21,13 @@ You type the same address, sign-off or standard reply over and over. Each repeti
 
 A hotstring is a short code that expands into a longer block of text. You type the code, and your computer swaps it for the full text. It works like a school shortcut where you write 'w/' and everyone knows it means 'with'.
 
-Reference: [Hotstrings](https://www.autohotkey.com/docs/Hotstrings.htm)
+Reference: [Hotstrings](https://www.autohotkey.com/docs/v2/Hotstrings.htm)
 
 ## Install AutoHotkey
 
-AutoHotkey is a free Windows tool that runs hotstrings. Download the installer from the AutoHotkey website and run it. Pick the option to install AutoHotkey v1.1, because the example below uses that format. When installation finishes, look for an H icon in your system tray — the area near the clock where background programs hide.
+AutoHotkey is a free Windows tool that runs hotstrings. Download the installer from the AutoHotkey website and run it. Pick v2.0, the current version, because the example below uses it. When installation finishes, look for an H icon in your system tray — the area near the clock where background programs hide.
 
-Reference: [AutoHotkey documentation](https://www.autohotkey.com/docs/)
+Reference: [AutoHotkey documentation](https://www.autohotkey.com/docs/v2/)
 
 ## Write your first hotstring
 
@@ -35,7 +35,7 @@ Reference: [AutoHotkey documentation](https://www.autohotkey.com/docs/)
 2. Paste these lines into a new file:
 
 ```
-#Requires AutoHotkey v1.1
+#Requires AutoHotkey v2.0
 
 ; Type addr to insert your address block
 ::addr::
@@ -49,7 +49,7 @@ Phone: Your phone number
 3. Save the file as `boilerplate.ahk`. In the Save as type list, choose All files so Notepad does not add .txt to the name.
 4. Double-click `boilerplate.ahk`. The H icon in your system tray will show that the script is running. A script is a small file your computer follows line by line.
 
-Reference: [Hotstrings](https://www.autohotkey.com/docs/Hotstrings.htm)
+Reference: [Hotstrings](https://www.autohotkey.com/docs/v2/Hotstrings.htm)
 
 ## Expected result
 

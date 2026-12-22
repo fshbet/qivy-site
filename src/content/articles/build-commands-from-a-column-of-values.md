@@ -7,7 +7,7 @@ seoTitle: 'Build commands from a column of values'
 metaDescription: 'Take a column of values in a text file and run one command for each value using xargs or a shell loop.'
 verification: researched
 sources:
-  - 'https://www.gnu.org/software/coreutils/manual/html_node/xargs-invocation.html'
+  - 'https://pubs.opengroup.org/onlinepubs/9699919799/utilities/xargs.html'
   - 'https://pubs.opengroup.org/onlinepubs/9699919799/utilities/read.html'
 tags:
   - 'automation'
@@ -41,7 +41,7 @@ xargs -I {} echo curl -s https://example.com/api/{} < values.txt
 
 Expected result: you see one line per value, such as `curl -s https://example.com/api/alice`.
 
-Reference: [xargs invocation](https://www.gnu.org/software/coreutils/manual/html_node/xargs-invocation.html)
+Reference: [xargs](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/xargs.html)
 
 ## Run the command for real
 
@@ -53,7 +53,7 @@ xargs -I {} curl -s https://example.com/api/{} < values.txt
 
 Expected result: `curl` runs once for every value and prints the response for each one.
 
-Reference: [xargs invocation](https://www.gnu.org/software/coreutils/manual/html_node/xargs-invocation.html)
+Reference: [xargs](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/xargs.html)
 
 ## Use a loop when the command needs more than one line
 

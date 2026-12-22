@@ -22,6 +22,7 @@ import {
   unfencedTags,
   checkSources,
   dangerousHtml,
+  firstPersonHits,
   publishedLinks,
   commitFile,
 } from './src/pipeline.js';
@@ -446,6 +447,49 @@ test('a real published article passes', () => {
   );
   assert.deepEqual(r, []);
 });
+
+// Each of these reached a built page in December: the gate only knew tags
+// with no attributes, and never looked at markdown links at all.
+for (const [name, md] of Object.entries({
+  'an iframe that is never closed': 'text <iframe src="https://evil.test">',
+  'a meta refresh': '<meta http-equiv="refresh" content="0;url=https://evil.test">',
+  'a base href': '<base href="https://evil.test/">',
+  'an outside stylesheet': '<link rel="stylesheet" href="https://evil.test/a.css">',
+  'an embed': '<embed src="https://evil.test/a.html">',
+  'a form that is never closed': '<form action="https://evil.test"><input name=q>',
+  'a tag split over two lines': '<iframe\nsrc="https://evil.test">',
+  'a tag with no closing bracket': 'text\n\n<iframe src="https://evil.test"\n',
+  'a handler behind a slash': '<img/src="x"/onerror=alert(1)>',
+  'a handler behind a quoted bracket': '<img alt=">" onerror=alert(1)>',
+  'a style attribute': '<div style="position:fixed;inset:0">',
+  'a javascript: markdown link': '[click](javascript:alert(1))',
+  'an entity-encoded javascript: link': '[click](javascript&#58;alert(1))',
+  'a javascript: link in brackets': '[click](<javascript:alert(1)>)',
+  'a javascript: reference link': '[click][x]\n\n[x]: javascript:alert(1)',
+  'a javascript: autolink': '<javascript:alert(1)>',
+  'a data: link': '[click](data:text/html,x)',
+  'a tag between mid-line tildes': 'text ~~~\n<iframe src="https://evil.test">\ntext ~~~',
+  'a tag between stray backtick runs': 'a ``` b\n\n<iframe src="https://evil.test">\n\nc ``` d',
+  'a tag after a fence that is really paragraph text': 'text\n    ~~~\n<iframe src="https://evil.test">',
+  'a tag after a list fence that has ended': '- ```\n<iframe src="https://evil.test">',
+  'a tag fenced inside an HTML block': '<div>\n```\n<iframe src="https://evil.test">\n```',
+  'a tag behind a comment that swallows the fence': '<!--\n\n```\n-->\n<iframe src="https://evil.test">\n```',
+  'a tag in escaped backticks': '\\`<iframe src="https://evil.test">\\`',
+})) {
+  test(`${name} is refused`, () => assert.notDeepEqual(dangerousHtml(md), []));
+}
+
+for (const [name, md] of Object.entries({
+  'an indented fence in a list': '1. Save this:\n\n   ```html\n   <iframe src="x">\n   ```\n\n2. Done.',
+  'a fence opened on the list marker': '1. ```html\n   <iframe src="x">\n   ```\n\nDone.',
+  'a fence in a nested list': '10. a\n    - b\n\n      ```html\n      <iframe src="x">\n      ```\n',
+  'a tilde fence': '~~~html\n<script src="x"></script>\n~~~',
+  'double-backtick inline code': 'Use ``<iframe src="`x`">`` here.',
+  'normal links': '[a](https://a.test/x?y=1) [b](/tips/x/) [c](#top) [d](mailto:a@b.test) <https://a.test>',
+  'a Windows line ending inside a fence': '```html\r\n<iframe src="x">\r\n```\r\n',
+})) {
+  test(`${name} is allowed`, () => assert.deepEqual(dangerousHtml(md), []));
+}
 
 console.log('\nLinks the published file would carry');
 
@@ -883,6 +927,43 @@ test('"in my experience" is caught wherever it sits in a sentence', () => {
     opts,
   );
   assert.ok(d.warnings.some((w) => /first-person/i.test(w)));
+});
+
+// Real sentences from the drafts this check held by mistake.
+for (const body of [
+  'Send this:\n\n> I want you to do a task. Ask what you need first.',
+  'Copy this prompt: "Here are my rules. Be specific about what you think I mean."',
+  "Add one line. For example: 'I am running this on a home server.'",
+  'It still opens with “I hope this email finds you well.”',
+  'Press the Windows key and I together to open Settings.',
+  'Run this command: curl -I https://a.test/file.iso',
+]) {
+  test(`not a claim: ${body.slice(0, 45).replace(/\n/g, " ")}`, () => assert.deepEqual(firstPersonHits(body), []));
+}
+
+for (const body of [
+  'I like this one.',
+  'My results were better.',
+  'I’ve used it daily.',
+  'We benchmarked both.',
+  'As one user said, "I tested this for three months."',
+  '> In my experience it always works.',
+  'The screen is 6" wide and I prefer it to the 7" one.',
+]) {
+  test(`still a claim: ${body.slice(0, 45)}`, () => assert.notDeepEqual(firstPersonHits(body), []));
+}
+
+await atest('source checks say what they are, on HEAD and on the GET after it', async () => {
+  // gnu.org refuses the default user-agent for real and invented pages alike,
+  // so without this a 404 there is indistinguishable from a working page.
+  const seen = [];
+  const impl = async (url, o) => {
+    seen.push([o.method, o.headers?.['User-Agent']]);
+    return { status: 403, url };
+  };
+  await checkSources(['https://picky.test/doc'], impl);
+  assert.deepEqual(seen.map(([m]) => m), ['HEAD', 'GET']);
+  assert.ok(seen.every(([, ua]) => /link-check/.test(ua)), JSON.stringify(seen));
 });
 
 await atest('a trailing slash the server strips is not a redirect', async () => {
