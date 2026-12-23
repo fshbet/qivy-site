@@ -11,7 +11,8 @@
  *   4. Required SEO metadata present and unique, and JSON-LD still parses
  *   5. axe-core accessibility violations
  *   6. Heading hierarchy valid (one h1, no skipped levels)
- *   7. Images have alt, external links have rel=noopener
+ *   7. Images have alt and load, every article has one, external links have
+ *      rel=noopener
  *   8. No leftover fake-newsletter alert() anywhere
  *
  * Exits non-zero on any failure, so it can gate CI.
@@ -99,6 +100,7 @@ console.log(`\nVerifying ${all.length} built pages at ${ORIGIN}\n`);
 
 const titles = new Map();
 const descs = new Map();
+const imageStatus = new Map();
 let totalA11y = 0;
 let checkedLinks = 0;
 
@@ -187,12 +189,27 @@ for (const route of all) {
     imgsNoAlt: [...document.querySelectorAll('img')].filter(
       (i) => !i.hasAttribute('alt'),
     ).length,
+    srcs: [...document.querySelectorAll('img')].map((i) => i.src),
+    isArticle: document.querySelector('meta[property="og:type"]')?.content === 'article',
+    hero: document.querySelector('.hero img')?.alt ?? '',
     unsafeExternal: [...document.querySelectorAll('a[target="_blank"]')]
       .filter((a) => !(a.rel || '').includes('noopener'))
       .map((a) => a.href)
       .slice(0, 3),
   }));
   if (assets.imgsNoAlt) fail(route, `${assets.imgsNoAlt} <img> without alt`);
+  if (assets.isArticle && !assets.hero) fail(route, 'article has no picture with alt text');
+  // og:image is absolute on the live domain, so check the same path here.
+  const og = seo.ogImage && ORIGIN + new URL(seo.ogImage, ORIGIN).pathname;
+  for (const src of new Set([...assets.srcs, og].filter(Boolean))) {
+    if (!src.startsWith(ORIGIN)) {
+      fail(route, `image is hotlinked, not served from this site: ${src}`);
+      continue;
+    }
+    if (!imageStatus.has(src))
+      imageStatus.set(src, (await page.request.get(src).catch(() => null))?.status() ?? 0);
+    if (imageStatus.get(src) !== 200) fail(route, `broken image ${src} (${imageStatus.get(src)})`);
+  }
   if (assets.unsafeExternal.length)
     fail(route, `target=_blank without rel=noopener: ${assets.unsafeExternal.join(', ')}`);
 

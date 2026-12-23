@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { CATEGORIES, CATEGORY_META, type Category } from '../content.config';
+import { chooseImage, type ArticleImage } from './images';
 
 export type Article = CollectionEntry<'articles'>;
 export { CATEGORIES, CATEGORY_META };
@@ -100,6 +101,17 @@ export async function getPrevNext(current: Article): Promise<{
   const i = inCategory.findIndex((a) => a.id === current.id);
   if (i === -1) return {};
   return { next: inCategory[i - 1], prev: inCategory[i + 1] };
+}
+
+/**
+ * The picture for an article. There is always one: frontmatter wins if it is
+ * set, otherwise src/data/images.json supplies it. Doing this at build time
+ * means neither the daily pipeline nor the dashboard can forget it.
+ */
+export function articleImage(article: Article): ArticleImage {
+  const { image, imageAlt, title, tags } = article.data;
+  if (image) return { src: image, thumb: image, alt: imageAlt ?? '' };
+  return chooseImage(article.id, [title, ...tags].join(' '));
 }
 
 /** Reading time in whole minutes, floored at 1. ~220 wpm. */

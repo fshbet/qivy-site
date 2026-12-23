@@ -1,6 +1,7 @@
 ---
 import CategoryBadge from './CategoryBadge.astro';
 import {
+  articleImage,
   articlePath,
   formatDate,
   isoDate,
@@ -18,31 +19,22 @@ const { article, featured = false } = Astro.props;
 const { data } = article;
 
 const href = articlePath(article);
+const image = articleImage(article);
 const minutes = readingTime(article.body);
 ---
 
 <article class:list={['card', { 'card--featured': featured }]}>
   <a class="hit" href={href} aria-labelledby={`t-${article.id}`}></a>
 
-  {
-    data.image ? (
-      <img
-        class="thumb"
-        src={data.image}
-        alt={data.imageAlt}
-        loading="lazy"
-        decoding="async"
-        width={featured ? 720 : 440}
-        height={featured ? 405 : 248}
-      />
-    ) : (
-      /* No image: a tinted placeholder keyed to the category, so a feed with
-         mixed coverage still reads as deliberate rather than broken. */
-      <div class="thumb thumb--empty" data-cat={data.category} aria-hidden="true">
-        <span>{data.category === 'maker' ? 'MAKER' : data.category.toUpperCase()}</span>
-      </div>
-    )
-  }
+  <img
+    class="thumb"
+    src={featured ? image.src : image.thumb}
+    alt={image.alt}
+    loading="lazy"
+    decoding="async"
+    width={featured ? 720 : 440}
+    height={featured ? 405 : 248}
+  />
 
   <div class="body">
     <div class="meta-top">
@@ -109,29 +101,6 @@ const minutes = readingTime(article.body);
     object-fit: cover;
     border-bottom: 1px solid var(--bd);
     background: var(--bg-3);
-  }
-
-  .thumb--empty {
-    display: grid;
-    place-items: center;
-  }
-  .thumb--empty span {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    letter-spacing: 0.22em;
-    color: var(--text-3);
-  }
-  .thumb--empty[data-cat='ai'] {
-    background: linear-gradient(135deg, var(--accent-soft), transparent 70%);
-  }
-  .thumb--empty[data-cat='automation'] {
-    background: linear-gradient(135deg, var(--accent-2-soft), transparent 70%);
-  }
-  .thumb--empty[data-cat='tips'] {
-    background: linear-gradient(135deg, var(--accent-3-soft), transparent 70%);
-  }
-  .thumb--empty[data-cat='maker'] {
-    background: linear-gradient(135deg, var(--accent-4-soft), transparent 70%);
   }
 
   .body {

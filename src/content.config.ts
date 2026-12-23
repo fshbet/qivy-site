@@ -95,7 +95,10 @@ const articles = defineCollection({
 
       tags: z.array(z.string().min(2)).min(1).max(8),
 
-      /** Optional hero image, relative to /public or a remote URL. */
+      /**
+       * Overrides the picture from src/data/images.json. Rarely needed:
+       * every article gets one from there without setting anything.
+       */
       image: z.string().optional(),
       imageAlt: z.string().min(5).optional(),
 
