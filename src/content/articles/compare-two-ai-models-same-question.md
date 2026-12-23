@@ -2,7 +2,7 @@
 title: 'Compare two AI models on the same question'
 summary: 'Ask the same question to two different AI models side by side so you can see which answer you can trust.'
 category: ai
-publishDate: 2026-12-09
+publishDate: 2026-12-23
 seoTitle: 'Compare two AI models on the same question'
 metaDescription: 'Ask the same question to two AI models and compare the answers so you know which one to trust.'
 verification: researched

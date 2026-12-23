@@ -2,7 +2,7 @@
 title: 'Have an AI review your writing without it flattening your voice'
 summary: 'Paste your draft, set rules, and get suggestions that sound like you, not a robot.'
 category: ai
-publishDate: 2026-11-16
+publishDate: 2026-12-23
 seoTitle: 'AI writing review keep your voice'
 metaDescription: 'Get an AI to review your writing while keeping your personal tone. Practical steps and prompts you can use in ten minutes.'
 verification: researched

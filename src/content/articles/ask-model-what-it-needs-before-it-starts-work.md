@@ -2,7 +2,7 @@
 title: 'Ask an AI what it needs before you give it the task'
 summary: 'Ask an AI to list what it needs before it starts work, so you avoid vague answers and wasted corrections.'
 category: ai
-publishDate: 2026-11-23
+publishDate: 2026-12-23
 seoTitle: 'Ask AI what it needs before starting'
 metaDescription: 'Before you give an AI a task, ask it what information it needs first. A practical prompting technique for better answers in fewer turns.'
 verification: researched

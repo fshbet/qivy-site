@@ -2,7 +2,7 @@
 title: 'Check a backup actually contains what you think it does'
 summary: 'List the files inside a backup archive and compare the count with your originals so you know the backup is complete before you need it.'
 category: automation
-publishDate: 2026-11-28
+publishDate: 2026-12-23
 seoTitle: 'Check a backup contains what you expect'
 metaDescription: 'Verify a backup archive contains your files by listing its contents and comparing file counts, without restoring anything.'
 verification: researched

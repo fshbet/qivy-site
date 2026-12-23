@@ -2,7 +2,7 @@
 title: 'Work out what a prompt costs before you run it a thousand times'
 summary: 'Count the tokens in your prompt, check the model price, and multiply to know the cost before you send it at scale.'
 category: ai
-publishDate: 2026-11-15
+publishDate: 2026-12-23
 seoTitle: 'Estimate AI prompt cost before running at scale'
 metaDescription: 'Work out what a prompt costs before you run it a thousand times by counting tokens and checking official pricing.'
 verification: researched
