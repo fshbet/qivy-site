@@ -2,7 +2,7 @@
 title: 'Give edge cases first when you want consistent labels'
 summary: 'List rare exceptions before ordinary examples when asking an AI to label things, so the model does not default to the most common category.'
 category: ai
-publishDate: 2026-12-04
+publishDate: 2026-12-24
 seoTitle: 'Give edge cases first for consistent AI labels'
 metaDescription: 'A prompting trick: put edge cases before common cases so your AI labels items consistently instead of defaulting to the most frequent tag.'
 verification: researched

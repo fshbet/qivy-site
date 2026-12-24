@@ -2,7 +2,7 @@
 title: 'Get an AI model to explain your config file'
 summary: 'Paste a config file into an AI chat and ask it to explain each setting in plain language before you change anything.'
 category: ai
-publishDate: 2026-12-05
+publishDate: 2026-12-24
 seoTitle: 'Explain config file settings with AI'
 metaDescription: 'Use an AI model to explain what each setting in a config file does, then edit with confidence. Includes a copy-paste prompt and a safety check.'
 verification: researched

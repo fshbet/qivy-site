@@ -2,7 +2,7 @@
 title: 'Make a script say what it would do before it does it'
 summary: 'Add a dry-run switch to your scripts so they print what they would do before changing or deleting any files.'
 category: automation
-publishDate: 2026-12-04
+publishDate: 2026-12-24
 seoTitle: 'Dry-run scripts: preview actions before they run'
 metaDescription: 'Learn how to add a --dry-run switch to a Bash script so it shows exactly what it will do before deleting or moving files.'
 verification: researched

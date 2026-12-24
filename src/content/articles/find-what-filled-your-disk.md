@@ -2,7 +2,7 @@
 title: 'Find what filled your disk and delete the right things'
 summary: 'Use df and du to see which folders are filling your disk, then delete only the files that are safe to remove.'
 category: tips
-publishDate: 2026-11-22
+publishDate: 2026-12-24
 seoTitle: 'Find what filled your disk and delete the right things'
 metaDescription: 'Find large folders with df and du, then delete safe files to free disk space on Linux, macOS or Windows with WSL.'
 verification: researched

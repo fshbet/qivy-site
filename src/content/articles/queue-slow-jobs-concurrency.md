@@ -2,7 +2,7 @@
 title: 'Queue slow jobs so they do not all run at the same time'
 summary: 'Stop your computer from grinding to a halt by running slow automation jobs in a limited queue instead of all at once.'
 category: automation
-publishDate: 2026-11-25
+publishDate: 2026-12-24
 seoTitle: 'Queue slow jobs so they do not all run at once'
 metaDescription: 'Learn to run slow automation jobs in a queue so only a few run at the same time and your system stays responsive.'
 verification: researched
