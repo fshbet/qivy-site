@@ -2,7 +2,7 @@
 title: 'Stop an AI model cutting your list short'
 summary: 'Add one sentence to your prompt so the model gives every item instead of stopping early.'
 category: ai
-publishDate: 2026-12-05
+publishDate: 2026-12-25
 seoTitle: 'Stop AI model shortening your list'
 metaDescription: 'Get a full list from an AI model by telling it not to summarise or skip items, and ask it to continue if it cuts off.'
 verification: researched

@@ -2,7 +2,7 @@
 title: 'Type a block of boilerplate text with two keystrokes'
 summary: 'Set up a text shortcut so a few keystrokes insert a full block of standard text, such as your address or email sign-off.'
 category: tips
-publishDate: 2026-11-22
+publishDate: 2026-12-25
 seoTitle: 'Type boilerplate text with two keystrokes'
 metaDescription: 'Learn how to create a text hotstring on Windows so a short code instantly expands into a full block of boilerplate text.'
 verification: researched

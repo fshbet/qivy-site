@@ -2,7 +2,7 @@
 title: 'Search your command history instead of pressing up forty times'
 summary: 'Stop pressing the up arrow repeatedly. Learn to search your terminal history with Ctrl+R and rerun old commands by number.'
 category: tips
-publishDate: 2026-12-06
+publishDate: 2026-12-25
 seoTitle: 'Search command history Ctrl R bash zsh'
 metaDescription: 'Find old terminal commands fast with reverse search and history grep instead of pressing up forty times. Works in Bash and Zsh.'
 verification: researched

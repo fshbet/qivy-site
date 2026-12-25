@@ -2,7 +2,7 @@
 title: 'Stop an AI model adding a preamble to its answers'
 summary: 'Set a system instruction so your AI assistant starts with the answer instead of polite filler.'
 category: ai
-publishDate: 2026-11-22
+publishDate: 2026-12-25
 seoTitle: 'Stop AI preamble filler in answers'
 metaDescription: 'Stop an AI model adding polite preamble filler to every answer so you get the direct answer first.'
 verification: researched

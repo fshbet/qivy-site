@@ -2,7 +2,7 @@
 title: 'Stop your AI assistant from agreeing with everything you say'
 summary: 'Make your AI assistant challenge your ideas instead of nodding along.'
 category: ai
-publishDate: 2026-11-16
+publishDate: 2026-12-25
 seoTitle: 'Stop AI assistant agreeing with you — get a real check'
 metaDescription: 'Practical steps to make your AI assistant question your ideas, spot risks, and stop just agreeing with you.'
 verification: researched
