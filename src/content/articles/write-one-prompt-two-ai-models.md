@@ -2,7 +2,7 @@
 title: 'Write one prompt that behaves the same on two AI models'
 summary: 'Use the same message on two different AI models and get answers in the same shape, so you can compare them fairly.'
 category: ai
-publishDate: 2026-11-27
+publishDate: 2026-12-26
 seoTitle: 'Same prompt on two AI models'
 metaDescription: 'Write one prompt that forces two different AI models to answer in the same format, so you can compare their answers fairly.'
 verification: researched

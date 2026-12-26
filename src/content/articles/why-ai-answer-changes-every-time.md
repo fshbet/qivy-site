@@ -2,7 +2,7 @@
 title: 'Why an AI gives a different answer to the same question'
 summary: 'AI answers vary because of randomness in word selection; here is how to make them more consistent in ten minutes.'
 category: ai
-publishDate: 2026-11-15
+publishDate: 2026-12-26
 seoTitle: 'Why AI answers change and how to make them consistent'
 metaDescription: 'Why an AI gives different answers to the same question, and how to lower randomness using temperature and seed settings.'
 verification: researched

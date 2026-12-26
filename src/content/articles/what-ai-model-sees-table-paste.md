@@ -2,7 +2,7 @@
 title: 'What an AI model actually sees when you paste a table into it'
 summary: 'An AI model reads a pasted table as text tokens, not rows and columns—use Markdown or CSV so it keeps the grid straight.'
 category: ai
-publishDate: 2026-11-16
+publishDate: 2026-12-26
 seoTitle: 'What an AI model sees when you paste a table'
 metaDescription: 'AI models read tables as text tokens, not visual grids. Learn how to paste tables as Markdown or CSV so the model keeps rows and columns aligned.'
 verification: researched

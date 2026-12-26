@@ -2,7 +2,7 @@
 title: 'Use an AI model to write test data that breaks your validation'
 summary: 'Ask a model to generate invalid inputs for your validation rules, then run them to find bugs before users do.'
 category: ai
-publishDate: 2026-12-07
+publishDate: 2026-12-26
 seoTitle: 'AI test data that breaks your validation'
 metaDescription: 'Use an AI model to generate inputs that should fail your validation rules, then run them to catch bugs before they reach production.'
 verification: researched
