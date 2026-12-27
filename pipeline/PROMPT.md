@@ -31,6 +31,8 @@ writing nothing:
 
 - `pipeline/topics.json` holds the queue. Take topics from the **front** of
   the `queue` array, in order.
+- An entry's `source` is an official page that covered the topic when it was
+  queued. Start there, but still open it yourself as step 3 says.
 - Before writing, read the titles of everything already published in
   `src/content/articles/*.md`. If a queued topic is really the same article as
   one already there, skip it and take the next — say so in your final message

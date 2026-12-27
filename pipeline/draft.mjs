@@ -92,7 +92,11 @@ const main = async () => {
       const { content, usedModel } = await callModel({
         apiKey,
         model: DEFAULT_MODEL,
-        topic,
+        // This model cannot open a page, and invented URLs were the main way
+        // drafts were lost. So hand it one that is known to work.
+        topic: picked.topic.source
+          ? `${topic}\n\nCite this official page, which was checked and covers the topic: ${picked.topic.source}`
+          : topic,
         category: picked.topic.category,
         existingTitles: picked.existingTitles,
         siteUrl: SITE_URL,

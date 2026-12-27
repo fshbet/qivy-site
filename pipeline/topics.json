@@ -1,4 +1,355 @@
 {
-  "note": "The drafting queue, in the repo so the workflow needs no database and no Cloudflare token. Oldest first is next up. Dedup history is NOT mirrored here: it is read from src/content/articles/*.md, which is the only place that cannot drift out of step with what is actually published. Topics are anchored to tools whose canonical documentation has sat at the same URL for years — Python's stdlib, git, ffmpeg, SQLite, jq, pandoc, PowerShell and Microsoft Learn — because drafts keep being lost to documentation URLs the model invented or that had moved. Categories are ai/automation/tips only: CONTENT_STRATEGY puts Maker at 0% of the homepage as a legacy archive, so the queue does not grow it. Interleaved so a day's five articles are not all from one section.",
-  "queue": []
+  "note": "The drafting queue, in the repo so the workflow needs no database and no Cloudflare token. Oldest first is next up. Dedup history is NOT mirrored here: it is read from src/content/articles/*.md, which is the only place that cannot drift out of step with what is actually published. Topics are anchored to tools whose canonical documentation has sat at the same URL for years — Python's stdlib, git, ffmpeg, SQLite, jq, pandoc, PowerShell and Microsoft Learn — because drafts keep being lost to documentation URLs the model invented or that had moved. Categories are ai/automation/tips only: CONTENT_STRATEGY puts Maker at 0% of the homepage as a legacy archive, so the queue does not grow it. Interleaved so a day's five articles are not all from one section. `source` is an official page that was opened and passed checkSources when the topic was queued; the drafter is told to start from it.",
+  "queue": [
+    {
+      "category": "ai",
+      "topic": "Search your own notes by meaning with local embeddings",
+      "source": "https://docs.ollama.com/capabilities/embeddings"
+    },
+    {
+      "category": "automation",
+      "topic": "Convert a folder of Word files to PDF in one command",
+      "source": "https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Save a custom assistant as an Ollama Modelfile",
+      "source": "https://docs.ollama.com/modelfile"
+    },
+    {
+      "category": "tips",
+      "topic": "Prove a download arrived intact",
+      "source": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash"
+    },
+    {
+      "category": "ai",
+      "topic": "Give a local model a longer memory with one setting",
+      "source": "https://docs.ollama.com/context-length"
+    },
+    {
+      "category": "automation",
+      "topic": "Turn a Markdown file into a Word document",
+      "source": "https://pandoc.org/getting-started.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Unload a local model to free its memory straight away",
+      "source": "https://docs.ollama.com/faq"
+    },
+    {
+      "category": "automation",
+      "topic": "Download every address listed in a text file",
+      "source": "https://curl.se/docs/manpage.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Get repeatable answers from a local model with a fixed seed",
+      "source": "https://docs.ollama.com/modelfile"
+    },
+    {
+      "category": "tips",
+      "topic": "Snap four windows into a tidy grid",
+      "source": "https://support.microsoft.com/en-us/windows/experience/snap-your-windows"
+    },
+    {
+      "category": "ai",
+      "topic": "Describe a photo on your own computer with a local vision model",
+      "source": "https://docs.ollama.com/capabilities/vision"
+    },
+    {
+      "category": "automation",
+      "topic": "Make a small GIF from a video clip",
+      "source": "https://ffmpeg.org/ffmpeg-filters.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Transcribe a recording on your own computer with Whisper",
+      "source": "https://github.com/openai/whisper"
+    },
+    {
+      "category": "ai",
+      "topic": "Create subtitles for a video from its own speech",
+      "source": "https://github.com/openai/whisper"
+    },
+    {
+      "category": "automation",
+      "topic": "Make every recording play at the same loudness",
+      "source": "https://ffmpeg.org/ffmpeg-filters.html"
+    },
+    {
+      "category": "tips",
+      "topic": "Read a cluttered web page with Immersive Reader",
+      "source": "https://support.microsoft.com/en-us/edge/use-immersive-reader-in-microsoft-edge"
+    },
+    {
+      "category": "ai",
+      "topic": "Spot a prompt injection hidden in a web page",
+      "source": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+      "category": "automation",
+      "topic": "Save a still picture from a video every ten seconds",
+      "source": "https://ffmpeg.org/ffmpeg.html"
+    },
+    {
+      "category": "ai",
+      "topic": "What to look for in a model card",
+      "source": "https://huggingface.co/docs/hub/en/model-cards"
+    },
+    {
+      "category": "ai",
+      "topic": "Run a small language model in Python with nothing leaving your PC",
+      "source": "https://huggingface.co/docs/transformers/pipeline_tutorial"
+    },
+    {
+      "category": "automation",
+      "topic": "Remove location data from photos before sharing them",
+      "source": "https://exiftool.org/exiftool_pod.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Draw a flowchart from a written process with Mermaid",
+      "source": "https://mermaid.js.org/syntax/flowchart.html"
+    },
+    {
+      "category": "tips",
+      "topic": "Paste text without its formatting",
+      "source": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows"
+    },
+    {
+      "category": "ai",
+      "topic": "Get the right Excel formula by describing it",
+      "source": "https://support.microsoft.com/en-us/excel/functions/xlookup-function"
+    },
+    {
+      "category": "automation",
+      "topic": "Split a huge CSV into one file per customer",
+      "source": "https://docs.python.org/3/library/csv.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Get an SQL query from a question and test it on a copy",
+      "source": "https://www.sqlite.org/cli.html"
+    },
+    {
+      "category": "automation",
+      "topic": "Reshape a wide spreadsheet into long rows",
+      "source": "https://pandas.pydata.org/docs/reference/api/pandas.melt.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Understand a PowerShell command before you paste it",
+      "source": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters"
+    },
+    {
+      "category": "tips",
+      "topic": "Give each task its own virtual desktop",
+      "source": "https://support.microsoft.com/en-us/windows/experience/configure-multiple-desktops-in-windows"
+    },
+    {
+      "category": "ai",
+      "topic": "Run your tests after every agent edit with a hook",
+      "source": "https://code.claude.com/docs/en/hooks-guide"
+    },
+    {
+      "category": "automation",
+      "topic": "Combine CSV files whose columns do not match",
+      "source": "https://pandas.pydata.org/docs/reference/api/pandas.concat.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Undo everything a coding agent just changed with Git",
+      "source": "https://git-scm.com/docs/git-restore"
+    },
+    {
+      "category": "ai",
+      "topic": "Connect an AI assistant to one folder through MCP",
+      "source": "https://modelcontextprotocol.io/docs/develop/connect-local-servers"
+    },
+    {
+      "category": "automation",
+      "topic": "Block a bad commit with a Git hook",
+      "source": "https://git-scm.com/docs/githooks"
+    },
+    {
+      "category": "ai",
+      "topic": "Turn a photo of handwriting into typed text",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/vision"
+    },
+    {
+      "category": "tips",
+      "topic": "Go back to an earlier version of a Word document",
+      "source": "https://support.microsoft.com/en-us/office/collab-files/view-previous-versions-of-office-files"
+    },
+    {
+      "category": "automation",
+      "topic": "Find dead links on your site with a short script",
+      "source": "https://docs.python.org/3/library/urllib.request.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Check an AI's labels against fifty you marked yourself",
+      "source": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Group similar survey answers without reading every one",
+      "source": "https://sbert.net/examples/sentence_transformer/applications/clustering/README.html"
+    },
+    {
+      "category": "automation",
+      "topic": "Give each Python project its own environment",
+      "source": "https://docs.python.org/3/library/venv.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Find notes that say the same thing in different words",
+      "source": "https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html"
+    },
+    {
+      "category": "tips",
+      "topic": "Undo your last Git commit and keep the work",
+      "source": "https://git-scm.com/docs/git-reset"
+    },
+    {
+      "category": "ai",
+      "topic": "Compare prompts by score instead of by feel",
+      "source": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+      "category": "automation",
+      "topic": "Add command-line options to a script",
+      "source": "https://docs.python.org/3/library/argparse.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Wrap pasted text in tags so a model knows what is data",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+      "category": "automation",
+      "topic": "Spot duplicate files by their checksum",
+      "source": "https://docs.python.org/3/library/hashlib.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Put the long document first and your question last",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+      "category": "tips",
+      "topic": "Edit many lines at once in VS Code",
+      "source": "https://code.visualstudio.com/docs/editing/codebasics"
+    },
+    {
+      "category": "ai",
+      "topic": "Tell whether an answer was cut off by its length limit",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+    },
+    {
+      "category": "automation",
+      "topic": "Back up a GitHub repository with every branch",
+      "source": "https://git-scm.com/docs/git-clone"
+    },
+    {
+      "category": "ai",
+      "topic": "Show an AI reply as it is written instead of waiting",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+    },
+    {
+      "category": "ai",
+      "topic": "Write a cron schedule from a plain sentence",
+      "source": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+    },
+    {
+      "category": "automation",
+      "topic": "Fill a Word letter from a list of names",
+      "source": "https://docxtpl.readthedocs.io/en/latest/"
+    },
+    {
+      "category": "ai",
+      "topic": "Make a chart by asking for the code, not the picture",
+      "source": "https://matplotlib.org/stable/tutorials/pyplot.html"
+    },
+    {
+      "category": "tips",
+      "topic": "Freeze the header row in a long spreadsheet",
+      "source": "https://support.microsoft.com/en-us/excel/get-started/freeze-panes-to-lock-rows-and-columns"
+    },
+    {
+      "category": "automation",
+      "topic": "Save the tables on a web page with pandas",
+      "source": "https://pandas.pydata.org/docs/reference/api/pandas.read_html.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Ask for a patch instead of the whole file back",
+      "source": "https://git-scm.com/docs/git-apply"
+    },
+    {
+      "category": "ai",
+      "topic": "Generate sample customers so real ones stay private",
+      "source": "https://faker.readthedocs.io/en/master/"
+    },
+    {
+      "category": "automation",
+      "topic": "Find the slow part of a script with a profiler",
+      "source": "https://docs.python.org/3/library/profile.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Get a first API request working from its documentation",
+      "source": "https://curl.se/docs/tutorial.html"
+    },
+    {
+      "category": "tips",
+      "topic": "Dictate text instead of typing it in Windows",
+      "source": "https://support.microsoft.com/en-us/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc"
+    },
+    {
+      "category": "ai",
+      "topic": "Keep an API key out of the code an AI writes",
+      "source": "https://docs.python.org/3/library/os.html"
+    },
+    {
+      "category": "automation",
+      "topic": "Undo a half-finished database change",
+      "source": "https://www.sqlite.org/lang_transaction.html"
+    },
+    {
+      "category": "ai",
+      "topic": "Check a suggested package really exists before installing it",
+      "source": "https://packaging.python.org/en/latest/tutorials/installing-packages/"
+    },
+    {
+      "category": "automation",
+      "topic": "Highlight overdue rows in Excel automatically",
+      "source": "https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel"
+    },
+    {
+      "category": "ai",
+      "topic": "Find vague link text on a page",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html"
+    },
+    {
+      "category": "tips",
+      "topic": "Stop websites sending you notifications in Edge",
+      "source": "https://support.microsoft.com/en-us/edge/manage-website-notifications-in-microsoft-edge"
+    },
+    {
+      "category": "ai",
+      "topic": "Add type hints to old Python and let a checker prove them",
+      "source": "https://mypy.readthedocs.io/en/stable/existing_code.html"
+    },
+    {
+      "category": "automation",
+      "topic": "Make a QR code for every row in a list",
+      "source": "https://segno.readthedocs.io/en/latest/"
+    },
+    {
+      "category": "ai",
+      "topic": "Group a noisy error log before showing it to a model",
+      "source": "https://docs.python.org/3/library/collections.html"
+    }
+  ]
 }
