@@ -104,9 +104,6 @@ const articles = defineCollection({
 
       /** Hide from the build without deleting the file. */
       draft: z.boolean().default(false),
-
-      /** Feature in the homepage AI / Automation spotlight slot. */
-      spotlight: z.boolean().default(false),
     })
     .superRefine((data, ctx) => {
       // An image with no alt text is an accessibility defect, so the build

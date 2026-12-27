@@ -1,13 +1,12 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import FollowCta from '../../components/FollowCta.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
 import {
   CATEGORIES,
   CATEGORY_META,
   getArticlesByCategory,
+  topicsOf,
   type Category,
 } from '../../lib/content';
 
@@ -26,6 +25,11 @@ const listed = isMaker ? articles.filter((a) => !a.data.subcategory) : articles;
 const filamentCount = isMaker
   ? articles.filter((a) => a.data.subcategory === 'filaments').length
   : 0;
+
+// How many rows show before "Show more". All of them are in the HTML.
+const PAGE = 20;
+const topics = topicsOf(listed, 4).slice(0, 8);
+const filters = listed.length > PAGE;
 
 const seoTitles: Record<Category, string> = {
   ai: 'AI — practical tools, prompts & local models | Qivy',
@@ -54,9 +58,8 @@ const breadcrumbSchema = {
   description={meta.blurb}
   schemas={[breadcrumbSchema]}
 >
-  <section class="hdr wrap">
-    <Breadcrumbs crumbs={[{ label: meta.label }]} />
-    <h1 style={`--c:${meta.accent}`}>{meta.label}</h1>
+  <section class="page-head wrap">
+    <h1>{meta.label}</h1>
     <p class="lede">{meta.blurb}</p>
 
     {
@@ -83,74 +86,67 @@ const breadcrumbSchema = {
       )
     }
 
-    <p class="count">
-      {listed.length === 0
-        ? 'No articles here yet.'
-        : `${listed.length} article${listed.length === 1 ? '' : 's'}`}
+    {
+      filters && (
+        <div id="filters">
+          <div class="find">
+            <label class="sr-only" for="cf">Search in {meta.label}</label>
+            <span class="find-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
+              </svg>
+              <input id="cf" type="search" placeholder={`Search ${listed.length} guides in this section`} autocomplete="off" />
+            </span>
+          </div>
+          {topics.length > 1 && (
+            <div class="chips" role="group" aria-label="Filter by topic">
+              <button type="button" class="chip" data-topic="" aria-pressed="true">All</button>
+              {topics.map((x) => (
+                <button type="button" class="chip" data-topic={x.tag} aria-pressed="false">
+                  {x.label} <small>{x.count}</small>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )
+    }
+    <p class="stat" id="stat" role="status">
+      {filters ? `Showing ${PAGE} of ${listed.length} guides` : `${listed.length} guide${listed.length === 1 ? '' : 's'}`}
     </p>
   </section>
 
-  {
-    listed.length > 0 ? (
-      <section class="wrap grid" aria-labelledby="list-h">
-        {/* Keeps the heading order h1 -> h2 -> h3 (card titles) without
-            adding a visible heading the design does not need. */}
-        <h2 id="list-h" class="sr-only">All {meta.label} articles</h2>
-        {listed.map((a, i) => <ArticleCard article={a} featured={i === 0 && listed.length > 2} />)}
-      </section>
-    ) : (
-      /*
-        Honest empty state. The AI pillar starts empty by design
-        (CONTENT_STRATEGY.md §6.3) — say so rather than render filler cards
-        that look like content.
-      */
-      <section class="wrap">
-        <div class="empty">
-          <h2>Nothing published here yet</h2>
-          <p>
-            This section is being built. New {meta.label.toLowerCase()} articles
-            are published as they are written and reviewed — follow the feed to
-            see them first.
-          </p>
-          <a class="btn btn--primary" href="/rss.xml">Subscribe via RSS</a>
-        </div>
-      </section>
-    )
-  }
+  {/* Without JavaScript nothing could reveal the rest, so show every row. */}
+  {filters && (
+    <noscript>
+      <style is:inline>#filters, #more, #stat { display: none } #list .row[hidden] { display: grid !important }</style>
+    </noscript>
+  )}
 
-  <section class="section wrap">
-    <FollowCta compact />
+  <section class="wrap" aria-labelledby="list-h">
+    <h2 id="list-h" class="sr-only">All {meta.label} guides</h2>
+    <ul class="rows" id="list" data-page={PAGE}>
+      {listed.map((a, i) => <ArticleRow article={a} bare hidden={i >= PAGE} />)}
+    </ul>
+    {filters && <button class="btn btn--ghost" id="more" type="button">Show {PAGE} more</button>}
   </section>
 </BaseLayout>
 
 <style>
-  .hdr {
-    padding-top: var(--sp-6);
-    padding-bottom: var(--sp-6);
-  }
-
-  h1 {
+  .find {
+    max-width: 32rem;
     margin-top: var(--sp-5);
-    font-size: var(--fs-3xl);
-    color: var(--c);
   }
-
-  .lede {
-    margin-top: var(--sp-4);
+  #more {
+    margin-block: var(--sp-5);
   }
 
   .archive-note {
     margin-top: var(--sp-5);
     padding: var(--sp-4) var(--sp-5);
-    border-left: 3px solid var(--accent-4);
     background: var(--accent-4-soft);
-    border-radius: 0 var(--r) var(--r) 0;
-    font-size: var(--fs-sm);
-    color: var(--text-2);
-    max-width: 68ch;
-  }
-  .archive-note strong {
-    color: var(--text);
+    border-radius: var(--r);
+    max-width: 44rem;
   }
 
   .kb-link {
@@ -158,24 +154,23 @@ const breadcrumbSchema = {
     align-items: center;
     justify-content: space-between;
     gap: var(--sp-4);
-    margin-top: var(--sp-5);
-    padding: var(--sp-5);
-    background: var(--bg-2);
-    border: 1px solid var(--bd);
-    border-radius: var(--r-l);
-    transition: border-color 0.18s ease;
+    max-width: 44rem;
+    margin-top: var(--sp-4);
+    padding: var(--sp-4) var(--sp-5);
+    border: 1px solid var(--bd-field);
+    border-radius: var(--r);
   }
   .kb-link:hover {
     border-color: var(--accent-4);
   }
   .kb-link strong {
     display: block;
-    font-size: var(--fs-base);
-    margin-bottom: var(--sp-1);
   }
   .kb-link span {
-    font-size: var(--fs-sm);
     color: var(--text-2);
+  }
+  .kb-link strong {
+    color: var(--text);
   }
   .kb-link svg {
     width: 18px;
@@ -183,55 +178,68 @@ const breadcrumbSchema = {
     flex-shrink: 0;
     color: var(--accent-4);
   }
-
-  .count {
-    margin-top: var(--sp-6);
-    padding-top: var(--sp-4);
-    border-top: 1px solid var(--bd);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    color: var(--text-3);
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--sp-4);
-  }
-  /* The featured card spans the row it leads. */
-  .grid > :global(.card--featured) {
-    grid-column: 1 / -1;
-  }
-
-  .empty {
-    padding: var(--sp-8) var(--sp-6);
-    text-align: center;
-    background: var(--bg-2);
-    border: 1px dashed var(--bd-md);
-    border-radius: var(--r-xl);
-  }
-  .empty h2 {
-    font-size: var(--fs-xl);
-  }
-  .empty p {
-    max-width: 48ch;
-    margin: var(--sp-3) auto var(--sp-5);
-    color: var(--text-2);
-    font-size: var(--fs-sm);
-  }
-
-  @media (max-width: 1000px) {
-    .grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 640px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
-    .kb-link {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
 </style>
+
+<script>
+  import { prepare, search, type Guide } from '../../lib/search';
+
+  const box = document.querySelector<HTMLInputElement>('#cf');
+  const list = document.querySelector<HTMLElement>('#list');
+  const more = document.querySelector<HTMLButtonElement>('#more');
+  const stat = document.querySelector<HTMLElement>('#stat');
+
+  if (box && list && more && stat) {
+    interface Row extends Guide {
+      el: HTMLElement;
+    }
+    const page = Number(list.dataset.page);
+    const all: Row[] = [...list.querySelectorAll<HTMLElement>('.row')].map((el) => ({
+      el,
+      t: el.querySelector('h3')?.textContent ?? '',
+      s: el.querySelector('.row-sum')?.textContent ?? '',
+      g: (el.dataset.tags ?? '').split('|'),
+      h: [],
+    }));
+    const index = prepare(all);
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-topic]')];
+    let topic = '';
+    let shown = page;
+
+    const draw = () => {
+      const q = box.value.trim();
+      const r = q ? search(index, q) : { hits: all, loose: false };
+      const hits = r.hits.filter((x) => !topic || x.g.includes(topic));
+      for (const x of all) x.el.hidden = true;
+      hits.forEach((x, i) => {
+        x.el.hidden = i >= shown;
+        list.append(x.el);
+      });
+      more.hidden = hits.length <= shown;
+      stat.textContent = !hits.length
+        ? 'No guides match. Clear the search or choose another topic.'
+        : `Showing ${Math.min(shown, hits.length)} of ${hits.length} guide${hits.length === 1 ? '' : 's'}` +
+          (r.loose ? '. No guide has every word, so these are the closest.' : '');
+      return hits;
+    };
+    const restart = () => {
+      shown = page;
+      draw();
+    };
+
+    box.addEventListener('input', restart);
+    for (const c of chips)
+      c.addEventListener('click', () => {
+        topic = c.dataset.topic ?? '';
+        for (const x of chips) x.setAttribute('aria-pressed', String(x === c));
+        restart();
+      });
+    more.addEventListener('click', () => {
+      const from = shown;
+      shown += page;
+      // The button may vanish, so move focus to the first new guide.
+      draw()[from]?.el.querySelector('a')?.focus();
+    });
+    // The browser can restore typed text on Back.
+    if (box.value) restart();
+  }
+</script>

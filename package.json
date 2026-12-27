@@ -9,6 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "node scripts/test-search.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "verify": "node scripts/verify-site.mjs",
     "og": "node scripts/make-og-image.mjs",

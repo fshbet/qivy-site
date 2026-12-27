@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 const updated = '7 November 2026';
 ---
@@ -9,10 +8,9 @@ const updated = '7 November 2026';
   title="Terms of Use | Qivy"
   description="Terms for using qivy.in: how the content may be used, the limits of technical guidance, and what is and is not warranted."
 >
-  <section class="hdr wrap">
-    <Breadcrumbs crumbs={[{ label: 'Terms' }]} />
+  <section class="page-head wrap">
     <h1>Terms of Use</h1>
-    <p class="meta">Last updated {updated}</p>
+    <p class="updated">Last updated {updated}</p>
   </section>
 
   <div class="wrap body">
@@ -101,23 +99,3 @@ const updated = '7 November 2026';
     </div>
   </div>
 </BaseLayout>
-
-<style>
-  .hdr {
-    padding-block: var(--sp-6);
-    border-bottom: 1px solid var(--bd);
-  }
-  h1 {
-    margin-top: var(--sp-5);
-    font-size: var(--fs-3xl);
-  }
-  .meta {
-    margin-top: var(--sp-3);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    color: var(--text-3);
-  }
-  .body {
-    padding-top: var(--sp-7);
-  }
-</style>

@@ -21,7 +21,7 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: var(--fs-base);
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   /* Belt and braces against horizontal scroll on narrow viewports. */
@@ -34,6 +34,10 @@ video {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 a {
@@ -63,9 +67,14 @@ ol {
  * Never remove this without a replacement. Keyboard users have no other
  * way to tell where they are.                                          */
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
   border-radius: var(--r-sm);
+}
+
+/* Focused only by the skip link; a ring round the whole page says nothing. */
+main:focus {
+  outline: 0;
 }
 
 /* Skip link — first thing in the tab order, hidden until focused. */
@@ -92,22 +101,20 @@ h2,
 h3,
 h4 {
   line-height: 1.2;
-  letter-spacing: -0.02em;
-  font-weight: 650;
+  letter-spacing: -0.015em;
+  font-weight: 700;
   text-wrap: balance;
 }
-
 h1 {
-  font-size: var(--fs-4xl);
-  letter-spacing: -0.035em;
+  font-size: var(--fs-3xl);
+  letter-spacing: -0.025em;
 }
 h2 {
-  font-size: var(--fs-2xl);
+  font-size: 1.5rem;
 }
 h3 {
-  font-size: var(--fs-xl);
+  font-size: 1.25rem;
 }
-
 p {
   text-wrap: pretty;
 }
@@ -119,30 +126,202 @@ p {
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-
 .section {
-  padding-block: var(--sp-8);
+  padding-block: var(--sp-6);
 }
 
-.mono {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.02em;
+/* Title block at the top of every page except the homepage and guides. */
+.page-head {
+  padding-block: var(--sp-6) var(--sp-3);
 }
-
-.kicker {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--accent);
-  margin-bottom: var(--sp-3);
+.page-head .lede,
+.page-head .updated {
+  margin-top: var(--sp-2);
 }
-
+.updated {
+  color: var(--text-3);
+}
 .lede {
   font-size: var(--fs-lg);
   color: var(--text-2);
-  max-width: 62ch;
+  max-width: 44rem;
+}
+.back {
+  display: inline-block;
+  padding-block: var(--sp-2);
+  color: var(--text-2);
+}
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stat {
+  margin-top: var(--sp-4);
+  color: var(--text-2);
+}
+
+/* ── Search field ─────────────────────────────────────────────────────── */
+.find {
+  display: flex;
+  gap: var(--sp-2);
+}
+.find-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.find-field svg {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  translate: 0 -50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--text-2);
+  pointer-events: none;
+}
+.find-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) 2.6rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--bd-field);
+  border-radius: var(--r);
+}
+.find-field input::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+.find--big {
+  max-width: 44rem;
+  margin-top: var(--sp-5);
+}
+.find--big input,
+.find--big .btn {
+  min-height: 56px;
+  font-size: var(--fs-lg);
+}
+.find--big input {
+  padding-left: 3rem;
+  border-width: 2px;
+}
+
+/* ── Topic buttons ────────────────────────────────────────────────────── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+  color: var(--text-2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.3rem 0.9rem;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--bd-md);
+  border-radius: 99px;
+}
+.chip:hover {
+  border-color: var(--accent);
+}
+.chip[aria-pressed='true'] {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.chip small {
+  font-size: 0.875rem;
+}
+
+/* ── Guide rows ───────────────────────────────────────────────────────── */
+.rows {
+  max-width: 52rem;
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--bd);
+}
+.row h3 {
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+/* The whole row is one click target, but only one link is announced. */
+.row h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.row:hover h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.row-sum {
+  margin-top: var(--sp-1);
+  color: var(--text-2);
+}
+.row-meta {
+  margin-top: 0.4rem;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.row img {
+  width: 9rem;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--bg-3);
+  border-radius: var(--r);
+}
+.cat {
+  font-weight: 700;
+}
+.cat[data-c='ai'] {
+  color: var(--accent);
+}
+.cat[data-c='automation'] {
+  color: var(--accent-2);
+}
+.cat[data-c='tips'] {
+  color: var(--accent-3);
+}
+.cat[data-c='maker'] {
+  color: var(--accent-4);
+}
+mark {
+  color: inherit;
+  background: var(--accent-soft);
+  border-radius: 3px;
+}
+@media (max-width: 36rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 5.25rem;
+    align-items: start;
+    gap: 0.9rem;
+  }
+  .row img {
+    width: 5.25rem;
+    aspect-ratio: 1;
+  }
+  .row-sum {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }
 
 /* ── Buttons ──────────────────────────────────────────────────────────── */
@@ -156,12 +335,8 @@ p {
   padding: var(--sp-3) var(--sp-5);
   border-radius: var(--r);
   font-size: var(--fs-sm);
-  font-weight: 600;
+  font-weight: 700;
   border: 1px solid transparent;
-  transition:
-    background 0.18s ease,
-    border-color 0.18s ease,
-    transform 0.18s ease;
 }
 
 .btn--primary {
@@ -169,11 +344,11 @@ p {
   color: var(--bg);
 }
 .btn--primary:hover {
-  transform: translateY(-2px);
+  filter: brightness(1.08);
 }
 
 .btn--ghost {
-  border-color: var(--bd-md);
+  border-color: var(--bd-field);
   color: var(--text);
 }
 .btn--ghost:hover {
@@ -185,8 +360,7 @@ p {
 .prose {
   max-width: var(--max-w-prose);
   font-size: var(--fs-lg);
-  line-height: 1.75;
-  color: var(--text-2);
+  line-height: 1.7;
   /* Articles are written by a model and carry URLs, registry keys and file
    * paths in plain prose, any of which is one unbreakable word. A 42-character
    * URL in a list item pushed /tips/get-clipboard-history-back-after-restart/
@@ -199,30 +373,29 @@ p {
 }
 
 .prose > * + * {
-  margin-top: var(--sp-5);
+  margin-top: 1.15rem;
 }
 
 .prose h2,
 .prose h3,
 .prose h4 {
-  color: var(--text);
-  margin-top: var(--sp-7);
-  scroll-margin-top: calc(var(--header-h) + var(--sp-4));
+  margin-top: 2.5rem;
+}
+.prose :is(h2, h3) + * {
+  margin-top: 0.6rem;
 }
 
 .prose h2 {
-  font-size: var(--fs-2xl);
-  padding-bottom: var(--sp-3);
-  border-bottom: 1px solid var(--bd);
+  font-size: 1.6rem;
 }
 
 .prose h3 {
-  font-size: var(--fs-xl);
+  margin-top: 1.9rem;
+  font-size: 1.3rem;
 }
 
 .prose strong {
-  color: var(--text);
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .prose a {
@@ -235,28 +408,58 @@ p {
   text-decoration-thickness: 2px;
 }
 
-.prose ul,
-.prose ol {
-  padding-left: var(--sp-5);
-}
 .prose ul {
   list-style: disc;
-}
-.prose ol {
-  list-style: decimal;
+  padding-left: 1.4rem;
 }
 .prose li + li {
-  margin-top: var(--sp-2);
+  margin-top: 0.6rem;
 }
-.prose li::marker {
+.prose ul li::marker {
   color: var(--accent);
+}
+
+/* Steps. The number is real list numbering, drawn large enough to keep your
+ * place while you switch between the guide and the thing you are doing. */
+.prose ol {
+  counter-reset: step;
+}
+.prose ol > li {
+  counter-increment: step;
+  position: relative;
+  min-height: 2rem;
+  padding-left: 2.9rem;
+}
+.prose ol > li + li {
+  margin-top: 0.9rem;
+}
+.prose ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  line-height: 1;
+  background: var(--accent-soft);
+  border-radius: 50%;
+}
+
+/* "Source: …" under a section, set apart from the sentence before it. */
+.prose .ref {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: var(--text-2);
 }
 
 .prose blockquote {
   padding: var(--sp-2) 0 var(--sp-2) var(--sp-5);
   border-left: 3px solid var(--accent);
-  color: var(--text-2);
-  font-style: italic;
 }
 
 .prose img {
@@ -290,8 +493,7 @@ p {
 
 .prose th {
   text-align: left;
-  font-weight: 650;
-  color: var(--text);
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -335,18 +537,12 @@ p {
 /* ── Code blocks ──────────────────────────────────────────────────────
  * Highlighted at BUILD time by Shiki. No client-side highlighter, so a
  * code-heavy article still ships zero JS for this.                      */
-.code-block {
-  position: relative;
-  margin-top: var(--sp-5);
-}
-
 .prose pre {
-  padding: var(--sp-5);
-  padding-right: var(--sp-9);
+  padding: 1.1rem 1.2rem;
   border-radius: var(--r-l);
   border: 1px solid var(--bd);
   overflow-x: auto;
-  font-size: var(--fs-sm);
+  font-size: 0.9375rem;
   line-height: 1.6;
   /* Shiki sets the background; keep it from being overridden. */
   background-color: #0d1117 !important;
@@ -359,42 +555,22 @@ p {
   padding: 0;
 }
 
+/* Above the code rather than over it, so it never hides the first line. */
 .copy-btn {
-  position: absolute;
-  top: var(--sp-3);
-  right: var(--sp-3);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  min-height: 32px;
-  padding: var(--sp-2) var(--sp-3);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--text-2);
-  background: var(--bg-3);
-  border: 1px solid var(--bd-md);
-  border-radius: var(--r-sm);
-  opacity: 0;
-  transition:
-    opacity 0.15s ease,
-    color 0.15s ease;
+  display: block;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 0.3rem 0.9rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 1px solid var(--bd-field);
+  border-radius: var(--r);
 }
-
-.code-block:hover .copy-btn,
-.copy-btn:focus-visible {
-  opacity: 1;
+.prose .copy-btn + pre {
+  margin-top: 0.35rem;
 }
-
-.copy-btn[data-copied='true'] {
-  color: var(--accent-3);
-  border-color: var(--accent-3);
-}
-
-/* Touch devices get no hover, so always show it there. */
-@media (hover: none) {
-  .copy-btn {
-    opacity: 1;
-  }
+.copy-btn:hover {
+  border-color: var(--accent);
 }
 
 /* ── Screen-reader-only ───────────────────────────────────────────────── */

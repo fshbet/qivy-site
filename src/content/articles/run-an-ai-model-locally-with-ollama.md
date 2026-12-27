@@ -15,7 +15,6 @@ tags:
   - local-ai
   - open-source
   - privacy
-spotlight: true
 ---
 
 Cloud AI is convenient until one of three things bites: you are working with

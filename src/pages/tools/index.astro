@@ -1,9 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import CategoryBadge from '../../components/CategoryBadge.astro';
-import FollowCta from '../../components/FollowCta.astro';
 import { CATEGORY_META, formatDate, type Category } from '../../lib/content';
 
 const tools = (await getCollection('tools')).sort((a, b) =>
@@ -37,8 +34,7 @@ const breadcrumbSchema = {
   description="A reference list of AI tools, automation platforms and productivity utilities, with the use case and the date each price was last checked."
   schemas={[breadcrumbSchema]}
 >
-  <section class="hdr wrap">
-    <Breadcrumbs crumbs={[{ label: 'Tools' }]} />
+  <section class="page-head wrap">
     <h1>Tools</h1>
     <p class="lede">
       AI tools, automation platforms and productivity utilities worth knowing
@@ -68,10 +64,7 @@ const breadcrumbSchema = {
           <div class="grid">
             {g.items.map((t) => (
               <article class="tool">
-                <div class="tool-top">
-                  <h3>{t.data.name}</h3>
-                  <CategoryBadge category={t.data.category} />
-                </div>
+                <h3>{t.data.name}</h3>
                 <p class="desc">{t.data.description}</p>
                 <dl>
                   <dt>Main use case</dt>
@@ -102,36 +95,15 @@ const breadcrumbSchema = {
     )
   }
 
-  <section class="section wrap">
-    <FollowCta compact />
-  </section>
 </BaseLayout>
 
 <style>
-  .hdr {
-    padding-block: var(--sp-6) 0;
-  }
-  h1 {
-    margin-top: var(--sp-5);
-    font-size: var(--fs-3xl);
-  }
-  .lede {
-    margin-top: var(--sp-4);
-  }
-
   .pricing-note {
-    margin-top: var(--sp-6);
-    padding: var(--sp-5);
+    margin-top: var(--sp-5);
+    padding: var(--sp-4) var(--sp-5);
+    max-width: 44rem;
     background: var(--bg-2);
-    border: 1px solid var(--bd);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 var(--r-l) var(--r-l) 0;
-    font-size: var(--fs-sm);
-    color: var(--text-2);
-    max-width: 72ch;
-  }
-  .pricing-note strong {
-    color: var(--text);
+    border-radius: var(--r);
   }
 
   .g-head {
@@ -139,110 +111,47 @@ const breadcrumbSchema = {
     align-items: baseline;
     justify-content: space-between;
     gap: var(--sp-4);
-    padding-bottom: var(--sp-4);
-    margin-bottom: var(--sp-5);
-    border-bottom: 1px solid var(--bd);
-  }
-  .g-head h2 {
-    font-size: var(--fs-2xl);
+    padding-bottom: var(--sp-2);
+    border-bottom: 1px solid var(--bd-md);
   }
   .g-count {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
     color: var(--text-3);
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--sp-4);
-  }
-
-  .tool {
-    display: flex;
-    flex-direction: column;
-    padding: var(--sp-5);
-    background: var(--bg-card);
-    border: 1px solid var(--bd);
-    border-radius: var(--r-l);
-    transition: border-color 0.18s ease;
-  }
-  .tool:hover {
-    border-color: var(--bd-md);
-  }
-  .tool-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--sp-3);
-  }
-  .tool h3 {
-    font-size: var(--fs-lg);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--sp-6) var(--sp-7);
+    margin-top: var(--sp-5);
   }
   .desc {
-    margin-top: var(--sp-3);
-    font-size: var(--fs-sm);
-    color: var(--text-2);
-  }
-  dl {
-    flex: 1;
-    margin-top: var(--sp-4);
+    margin-top: var(--sp-2);
   }
   dt {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-3);
     margin-top: var(--sp-3);
+    font-weight: 700;
   }
   dd {
-    margin-top: var(--sp-1);
-    font-size: var(--fs-sm);
     color: var(--text-2);
   }
   .checked {
     display: block;
-    font-family: var(--font-mono);
     font-size: var(--fs-xs);
     color: var(--text-3);
-    margin-top: var(--sp-1);
   }
   .tool > a {
     display: inline-flex;
     align-items: center;
     gap: var(--sp-2);
     min-height: 44px;
-    margin-top: var(--sp-4);
-    font-size: var(--fs-sm);
-    font-weight: 600;
+    margin-top: var(--sp-2);
+    font-weight: 700;
     color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .tool > a svg {
     width: 14px;
     height: 14px;
-  }
-  .tool > a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .empty {
-    padding: var(--sp-7);
-    text-align: center;
-    color: var(--text-2);
-    border: 1px dashed var(--bd-md);
-    border-radius: var(--r-xl);
-  }
-
-  @media (max-width: 1000px) {
-    .grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 640px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

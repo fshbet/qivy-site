@@ -74,6 +74,7 @@ const C = {
   text: '#F2F4F8',
   text2: '#A7B0C4',
   text3: '#8A93A8',
+  field: '#6F7A92',
   accent: '#8B9BFF', // AI
   accent2: '#A99FF0', // Automation
   accent3: '#3FC79B', // Tips
@@ -93,6 +94,7 @@ const L = {
   text: '#0D1320',
   text2: '#495468',
   text3: '#5A6478',
+  field: '#7A8599',
   accent: '#3F4FCC',
   accent2: '#5C4FBE',
   accent3: '#147156',
@@ -119,6 +121,9 @@ const PAIRS = [
   ['bg on accent (button)', C.bg, C.accent, 'body'],
   ['focus ring on bg', C.accent, C.bg, 'ui'],
 
+  ['field edge on bg', C.field, C.bg, 'ui'],
+  ['search match (dark)', C.text2, over(C.accent, 0.12, C.bg), 'body'],
+
   ['light: text on bg', L.text, L.bg, 'body'],
   ['light: text on bg2', L.text, L.bg2, 'body'],
   ['light: text on bg3', L.text, L.bg3, 'body'],
@@ -134,7 +139,10 @@ const PAIRS = [
   ['light: bg on accent (btn)', L.bg, L.accent, 'body'],
   ['light: focus ring on bg', L.accent, L.bg, 'ui'],
 
-  // Category badges: accent text on an accent tint over the page background.
+  ['light: field edge on bg', L.field, L.bg, 'ui'],
+  ['light: search match', L.text2, over(L.accent, 0.1, L.bg), 'body'],
+
+  // Accent text on an accent tint over the page background.
   // These are the pairs that actually render, and the ones axe checks.
   ['badge ai (dark)', C.accent, over(C.accent, 0.12, C.bg), 'body'],
   ['badge automation (dark)', C.accent2, over(C.accent2, 0.12, C.bg), 'body'],

@@ -33,7 +33,7 @@ export async function getArticlesByCategory(
 }
 
 /**
- * The homepage feed — "Today's Tips".
+ * The homepage feed.
  *
  * Maker is excluded: it is the archive, and CONTENT_STRATEGY.md §3 puts it at
  * 0% homepage emphasis. It stays reachable from the footer and its own hub.
@@ -42,21 +42,6 @@ export async function getFeedArticles(limit?: number): Promise<Article[]> {
   const all = await getPublishedArticles();
   const feed = all.filter((a) => a.data.category !== 'maker');
   return typeof limit === 'number' ? feed.slice(0, limit) : feed;
-}
-
-/**
- * The spotlight article for a category: the newest one flagged `spotlight`,
- * falling back to the newest in the category.
- *
- * Returns undefined when the category is empty, and callers must handle that
- * by rendering nothing. CONTENT_STRATEGY.md §6.3: an empty section does not
- * render, and never renders filler.
- */
-export async function getSpotlight(
-  category: Category,
-): Promise<Article | undefined> {
-  const inCategory = await getArticlesByCategory(category);
-  return inCategory.find((a) => a.data.spotlight) ?? inCategory[0];
 }
 
 /**
@@ -89,18 +74,32 @@ export async function getRelated(
     .map((s) => s.article);
 }
 
+const TOPIC_NAMES: Record<string, string> = {
+  n8n: 'n8n',
+  csv: 'CSV',
+  pdf: 'PDF',
+  api: 'API',
+  llm: 'Language models',
+  sqlite: 'SQLite',
+  '3d-printing': '3D printing',
+};
+
 /**
- * Previous / next within the same category, by publish date.
- * `prev` is older, `next` is newer — the direction readers expect.
+ * Tags worth offering as a button: used by at least `min` of these articles.
+ * Most tags are used once, and a button that finds one guide is noise.
  */
-export async function getPrevNext(current: Article): Promise<{
-  prev?: Article;
-  next?: Article;
-}> {
-  const inCategory = await getArticlesByCategory(current.data.category);
-  const i = inCategory.findIndex((a) => a.id === current.id);
-  if (i === -1) return {};
-  return { next: inCategory[i - 1], prev: inCategory[i + 1] };
+export function topicsOf(articles: Article[], min: number) {
+  const counts = new Map<string, number>();
+  for (const a of articles)
+    for (const t of a.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+  return [...counts]
+    .filter(([tag, n]) => n >= min && !(tag in CATEGORY_META))
+    .sort((a, b) => b[1] - a[1])
+    .map(([tag, count]) => ({
+      tag,
+      count,
+      label: TOPIC_NAMES[tag] ?? (tag[0].toUpperCase() + tag.slice(1)).replace(/-/g, ' '),
+    }));
 }
 
 /**
@@ -149,9 +148,4 @@ export function articlePath(article: Article): string {
   return subcategory
     ? `/${category}/${subcategory}/${article.id}/`
     : `/${category}/${article.id}/`;
-}
-
-/** Accent colour variable for a category. */
-export function categoryAccent(category: Category): string {
-  return CATEGORY_META[category].accent;
 }

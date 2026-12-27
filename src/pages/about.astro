@@ -1,7 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import FollowCta from '../components/FollowCta.astro';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -23,8 +21,7 @@ const breadcrumbSchema = {
   description="Qivy is a practical knowledge platform for AI, automation and useful technology tips. What it covers, how articles are verified, and how it is built."
   schemas={[breadcrumbSchema]}
 >
-  <section class="hdr wrap">
-    <Breadcrumbs crumbs={[{ label: 'About' }]} />
+  <section class="page-head wrap">
     <h1>About Qivy</h1>
     <p class="lede">
       Qivy is a practical knowledge platform for AI, automation and everyday
@@ -76,7 +73,7 @@ const breadcrumbSchema = {
 
       <h2>How articles are verified</h2>
       <p>
-        Every article carries one of two badges, and the difference is real:
+        Every article carries one of two labels, and the difference is real:
       </p>
       <ul>
         <li>
@@ -117,8 +114,9 @@ const breadcrumbSchema = {
         <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
         into plain HTML and served from GitHub Pages. Almost no JavaScript
         reaches your browser — code highlighting happens at build time, and the
-        only interactive pieces are the theme toggle, the menu and the
-        copy-code buttons.
+        only interactive pieces are search, the menu, the theme toggle and the
+        copy buttons. Search runs in your browser, over a small list of the
+        guides.
       </p>
       <p>
         Publishing works through pull requests: a draft arrives as a proposed
@@ -141,24 +139,4 @@ const breadcrumbSchema = {
     </div>
   </div>
 
-  <section class="section wrap">
-    <FollowCta compact />
-  </section>
 </BaseLayout>
-
-<style>
-  .hdr {
-    padding-block: var(--sp-6);
-    border-bottom: 1px solid var(--bd);
-  }
-  h1 {
-    margin-top: var(--sp-5);
-    font-size: var(--fs-3xl);
-  }
-  .lede {
-    margin-top: var(--sp-4);
-  }
-  .body {
-    padding-top: var(--sp-7);
-  }
-</style>

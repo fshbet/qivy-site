@@ -14,6 +14,7 @@
  *   7. Images have alt and load, every article has one, external links have
  *      rel=noopener
  *   8. No leftover fake-newsletter alert() anywhere
+ *   9. Search finds a guide, says so when it cannot, and section filters work
  *
  * Exits non-zero on any failure, so it can gate CI.
  */
@@ -300,6 +301,44 @@ for (const route of all) {
 
   await page.close();
   process.stdout.write('.');
+}
+
+// 9. Search and section filters, used the way a reader would.
+{
+  const page = await ctx.newPage();
+  const status = () => page.locator('#stat').textContent();
+  try {
+    await page.goto(ORIGIN + '/');
+    await page.fill('#hq', 'olama');
+    await page.press('#hq', 'Enter');
+    await page.waitForSelector('#results .row', { timeout: 5000 });
+    const top = await page.locator('#results h3').first().textContent();
+    if (!/ollama/i.test(top)) fail('/search/', `"olama" found "${top}" first`);
+
+    await page.fill('#sq', 'zzqx');
+    if (!/Nothing found/.test(await status()) || !(await page.isVisible('#help')))
+      fail('/search/', 'no empty state for a search with no results');
+
+    await page.route('**/search.json', (r) => r.abort());
+    await page.reload();
+    await page.waitForSelector('#retry', { state: 'visible', timeout: 5000 });
+    await page.unroute('**/search.json');
+    await page.click('#retry');
+    await page.fill('#sq', 'ollama');
+    await page.waitForSelector('#results .row', { timeout: 5000 });
+
+    await page.goto(ORIGIN + '/ai/');
+    const visible = () => page.locator('#list .row:visible').count();
+    const before = await visible();
+    await page.click('#more');
+    if ((await visible()) <= before) fail('/ai/', '"Show more" shows nothing more');
+    await page.fill('#cf', 'zzqx');
+    if ((await visible()) !== 0 || !/No guides match/.test(await status()))
+      fail('/ai/', 'section filter does not filter');
+  } catch (e) {
+    fail('/search/', `search journey broke: ${e.message.split('\n')[0]}`);
+  }
+  await page.close();
 }
 
 await browser.close();

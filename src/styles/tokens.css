@@ -36,8 +36,10 @@
   --accent-4-soft: rgba(240, 148, 120, 0.12);
 
   /* ── Border ──────────────────────────────────────────────────────── */
-  --bd: rgba(255, 255, 255, 0.07);
-  --bd-md: rgba(255, 255, 255, 0.12);
+  --bd: rgba(255, 255, 255, 0.1);
+  --bd-md: rgba(255, 255, 255, 0.16);
+  /* Edge of a text field. 3:1 on --bg, because it is what shows the field. */
+  --bd-field: #6f7a92;
 
   /* ── Radius ──────────────────────────────────────────────────────── */
   --r-sm: 6px;
@@ -51,16 +53,18 @@
   --sh-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
 
   /* ── Type ────────────────────────────────────────────────────────── */
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+  /* Atkinson Hyperlegible was drawn for low-vision readers: letters that are
+   * easily confused (I l 1, O 0) stay distinct. */
+  --font: 'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas,
     monospace;
 
   /* Fluid type scale */
-  --fs-xs: 0.75rem;
-  --fs-sm: 0.875rem;
-  --fs-base: 1rem;
-  --fs-lg: 1.125rem;
+  --fs-xs: 0.9375rem;
+  --fs-sm: 1rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: clamp(1.125rem, 1.08rem + 0.2vw, 1.1875rem);
   --fs-xl: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
   --fs-2xl: clamp(1.5rem, 1.25rem + 1.2vw, 2rem);
   --fs-3xl: clamp(1.875rem, 1.4rem + 2.2vw, 2.75rem);
@@ -78,11 +82,11 @@
   --sp-9: 6rem;
 
   /* ── Layout ──────────────────────────────────────────────────────── */
-  --max-w: 1180px;
-  --max-w-prose: 68ch;
+  --max-w: 70rem;
+  --max-w-prose: 41rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
 
-  --header-h: 68px;
+  --header-h: 64px;
 }
 
 /**
@@ -112,8 +116,9 @@
   --accent-3-soft: rgba(20, 113, 86, 0.1);
   --accent-4-soft: rgba(162, 73, 42, 0.1);
 
-  --bd: rgba(13, 19, 32, 0.1);
-  --bd-md: rgba(13, 19, 32, 0.16);
+  --bd: rgba(13, 19, 32, 0.13);
+  --bd-md: rgba(13, 19, 32, 0.2);
+  --bd-field: #7a8599;
 
   --sh-sm: 0 1px 3px rgba(13, 19, 32, 0.08);
   --sh: 0 6px 18px rgba(13, 19, 32, 0.08);

@@ -1,0 +1,30 @@
+---
+import { CATEGORY_META, articleImage, articlePath, readingTime, type Article } from '../lib/content';
+
+/**
+ * One guide in a list. Styles live in global.css because the search page
+ * draws the same row in the browser.
+ */
+export interface Props {
+  article: Article;
+  /** Drop the section name where the whole list is one section. */
+  bare?: boolean;
+  /** Rendered but not shown until "Show more" or a filter reveals it. */
+  hidden?: boolean;
+}
+const { article, bare = false, hidden = false } = Astro.props;
+const { data } = article;
+---
+
+<li class="row" data-tags={data.tags.join('|')} hidden={hidden}>
+  <div>
+    <h3><a href={articlePath(article)}>{data.title}</a></h3>
+    <p class="row-sum">{data.summary}</p>
+    <p class="row-meta">
+      {!bare && <><span class="cat" data-c={data.category}>{CATEGORY_META[data.category].label}</span> · </>}
+      {readingTime(article.body)} min read
+    </p>
+  </div>
+  {/* Decorative beside a title that already says it, so no alt text. */}
+  <img src={articleImage(article).thumb} alt="" loading="lazy" decoding="async" width="144" height="90" />
+</li>

@@ -9,8 +9,9 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Drafts and future-dated articles are excluded from the build, so they
-      // never reach the sitemap. 404 is not a real page.
-      filter: (page) => !page.includes('/404'),
+      // never reach the sitemap. 404 is not a real page, and search is
+      // noindex because it has no content of its own.
+      filter: (page) => !['/404/', '/search/'].includes(new URL(page).pathname),
     }),
   ],
 

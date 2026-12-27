@@ -26,6 +26,7 @@ Then open <http://localhost:4321>.
 | `npm run build` | Production build to `dist/` — **fails** if any article has invalid frontmatter |
 | `npm run preview` | Serve the built site locally |
 | `npm run check` | Astro/TypeScript check |
+| `npm test` | Check that site search finds the right guide for a set of real queries |
 | `npm run check:contrast` | Measure every colour pair against WCAG 2.2 AA, both themes |
 | `npm run verify` | Full measured check of `dist/` — links, console errors, responsive overflow, SEO metadata, accessibility |
 | `npm run og` | Regenerate `public/og-default.png` |
@@ -48,14 +49,17 @@ src/
 │   └── tools.json         the Tools directory
 ├── content.config.ts      schemas — the editorial quality gate
 ├── layouts/               BaseLayout, ArticleLayout
-├── components/            Nav, Footer, ArticleCard, badges, TOC, …
+├── components/            Nav, Footer, ArticleRow, SearchBox
 ├── pages/
 │   ├── index.astro        homepage
 │   ├── [category]/        /ai/, /automation/, /tips/, /maker/ + articles
 │   ├── maker/filaments/   filament knowledge base
 │   ├── tools/, about, privacy, terms, 404
+│   ├── search/            search page
+│   ├── search.json.ts     what search looks through, rebuilt on every build
 │   └── rss.xml.ts
 ├── lib/content.ts         article queries, reading time, URL building
+├── lib/search.ts          the matching itself — runs in the browser
 └── styles/                tokens.css, global.css
 
 n8n/                       the daily content pipeline (source of record)
@@ -106,7 +110,7 @@ deliberately, so a daily pipeline cannot quietly ship a page with no meta
 description.
 
 Optional: `updatedDate`, `image` + `imageAlt` (alt is required if image is set),
-`subcategory: filaments` (Maker only), `draft: true`, `spotlight: true`.
+`subcategory: filaments` (Maker only), `draft: true`.
 
 ### `verification` — tested vs researched
 
@@ -150,7 +154,9 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md). **One manual step is required before the f
 - Dark-first, deep navy with an electric indigo accent; one accent per category.
 - Light theme via `prefers-color-scheme` plus a toggle.
 - Every colour pair measured against WCAG 2.2 AA — `npm run check:contrast`.
-- Zero JavaScript by default. Code highlighting happens at build time; the only client-side scripts are the theme toggle, the mobile menu and copy-code.
+- Built for reading: one 41rem column, Atkinson Hyperlegible (drawn for low-vision readers), numbered steps you can keep your place in.
+- Search first: a search box on every page, topic buttons and a filter on each section page. Lists are rows, not cards, so more fits on a phone.
+- Little JavaScript. Code highlighting happens at build time; the client-side scripts are search, the section filters, the theme toggle, the menu and the copy buttons. Without JavaScript every guide is still listed and readable; only search and the filters go.
 
 Change colours in `src/styles/tokens.css`, then re-run the contrast check.
 

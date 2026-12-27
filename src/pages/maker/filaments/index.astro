@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import ArticleCard from '../../../components/ArticleCard.astro';
+import ArticleRow from '../../../components/ArticleRow.astro';
 import { getArticlesByCategory } from '../../../lib/content';
 
 const all = await getArticlesByCategory('maker');
@@ -37,74 +36,30 @@ const breadcrumbSchema = {
   description="Reference pages for 3D printing filaments: PLA, PETG, TPU, ABS, Nylon, brand comparisons, storage and India availability notes."
   schemas={[breadcrumbSchema]}
 >
-  <section class="hdr wrap">
-    <Breadcrumbs
-      crumbs={[{ label: 'Maker', href: '/maker/' }, { label: 'Filaments' }]}
-    />
+  <section class="page-head wrap">
+    <a class="back" href="/maker/">← Maker archive</a>
     <h1>3D Filament Knowledge Base</h1>
     <p class="lede">
       Material reference for 3D printing — properties, settings, brand notes and
       storage. Part of Qivy's Maker archive.
     </p>
-    <p class="count">
+    <p class="stat">
       {filaments.length} reference page{filaments.length === 1 ? '' : 's'}
     </p>
   </section>
 
   {
     filaments.length > 0 ? (
-      <section class="wrap grid" aria-labelledby="list-h">
+      <section class="wrap" aria-labelledby="list-h">
         <h2 id="list-h" class="sr-only">All filament reference pages</h2>
-        {filaments.map((a) => <ArticleCard article={a} />)}
+        <ul class="rows">
+          {filaments.map((a) => <ArticleRow article={a} bare />)}
+        </ul>
       </section>
     ) : (
       <section class="wrap">
-        <p class="empty">No filament reference pages published yet.</p>
+        <p>No filament reference pages published yet.</p>
       </section>
     )
   }
 </BaseLayout>
-
-<style>
-  .hdr {
-    padding-block: var(--sp-6);
-  }
-  h1 {
-    margin-top: var(--sp-5);
-    font-size: var(--fs-3xl);
-    color: var(--accent-4);
-  }
-  .lede {
-    margin-top: var(--sp-4);
-  }
-  .count {
-    margin-top: var(--sp-6);
-    padding-top: var(--sp-4);
-    border-top: 1px solid var(--bd);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    color: var(--text-3);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--sp-4);
-  }
-  .empty {
-    padding: var(--sp-7);
-    text-align: center;
-    color: var(--text-2);
-    border: 1px dashed var(--bd-md);
-    border-radius: var(--r-xl);
-  }
-  @media (max-width: 1000px) {
-    .grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 640px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

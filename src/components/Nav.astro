@@ -1,10 +1,11 @@
 ---
+import SearchBox from './SearchBox.astro';
+
 const links = [
   { href: '/ai/', label: 'AI' },
   { href: '/automation/', label: 'Automation' },
   { href: '/tips/', label: 'Tips & Tricks' },
   { href: '/tools/', label: 'Tools' },
-  { href: '/about/', label: 'About' },
 ];
 
 const path = Astro.url.pathname;
@@ -30,6 +31,14 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     </ul>
 
     <div class="actions">
+      <div class="top-search">
+        <SearchBox id="tq" label="Site" placeholder="Search guides" />
+      </div>
+      <a class="icon-btn search-link" href="/search/" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
+        </svg>
+      </a>
       <button
         type="button"
         id="theme-toggle"
@@ -73,6 +82,7 @@ const isActive = (href: string) => path === href || path.startsWith(href);
         ))
       }
       <li><a href="/maker/">Maker archive</a></li>
+      <li><a href="/about/">About</a></li>
     </ul>
   </div>
 </header>
@@ -82,8 +92,7 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(14px);
+    background: var(--bg);
     border-bottom: 1px solid var(--bd);
   }
 
@@ -91,13 +100,12 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     height: var(--header-h);
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--sp-5);
   }
 
   .brand {
-    font-size: 1.35rem;
-    font-weight: 700;
+    font-size: 1.5rem;
+    font-weight: 800;
     letter-spacing: -0.045em;
   }
   .brand span {
@@ -112,22 +120,26 @@ const isActive = (href: string) => path === href || path.startsWith(href);
   .links a {
     font-size: var(--fs-sm);
     color: var(--text-2);
-    padding-block: var(--sp-2);
-    transition: color 0.15s ease;
+    padding-block: var(--sp-3);
   }
   .links a:hover {
     color: var(--text);
   }
   /* Current section gets colour and an underline — not colour alone. */
   .links a[aria-current='page'] {
-    color: var(--accent);
-    box-shadow: inset 0 -2px 0 var(--accent);
+    color: var(--text);
+    font-weight: 700;
+    box-shadow: inset 0 -3px 0 var(--accent);
   }
 
   .actions {
     display: flex;
     align-items: center;
     gap: var(--sp-2);
+    margin-left: auto;
+  }
+  .top-search {
+    width: min(17rem, 28vw);
   }
 
   .icon-btn {
@@ -148,7 +160,8 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     height: 19px;
   }
 
-  .menu-btn {
+  .menu-btn,
+  .search-link {
     display: none;
   }
 
@@ -187,10 +200,12 @@ const isActive = (href: string) => path === href || path.startsWith(href);
   }
 
   @media (max-width: 820px) {
-    .links {
+    .links,
+    .top-search {
       display: none;
     }
-    .menu-btn {
+    .menu-btn,
+    .search-link {
       display: grid;
     }
   }

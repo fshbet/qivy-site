@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SearchBox from '../../components/SearchBox.astro';
+import { getFeedArticles, topicsOf } from '../../lib/content';
+
+const topics = topicsOf(await getFeedArticles(), 5).slice(0, 9);
+---
+
+<BaseLayout title="Search | Qivy" description="Search every Qivy guide by task, program or error message." noindex>
+  <section class="page-head wrap">
+    <h1>Search</h1>
+    <SearchBox id="sq" label="All guides" placeholder="Search guides" big />
+    <p class="stat" role="status" id="stat"></p>
+    <noscript><p class="stat">Search needs JavaScript. Without it, browse by section below.</p></noscript>
+    <button class="btn btn--ghost" id="retry" type="button" hidden>Try again</button>
+  </section>
+
+  <section class="wrap" aria-labelledby="res-h">
+    <h2 class="sr-only" id="res-h">Results</h2>
+    <ul class="rows" id="results"></ul>
+    <div class="help" id="help">
+      <h2 id="help-h">Browse instead</h2>
+      <p id="help-p" hidden>For example, “rename” instead of “bulk file renaming utility”. Or browse:</p>
+      <div class="chips">
+        <a class="chip" href="/ai/">AI</a>
+        <a class="chip" href="/automation/">Automation</a>
+        <a class="chip" href="/tips/">Tips &amp; Tricks</a>
+        {topics.map((t) => <a class="chip" href={`/search/?q=${encodeURIComponent(t.label)}`}>{t.label}</a>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  #retry {
+    margin-top: var(--sp-4);
+  }
+  .help {
+    padding-block: var(--sp-6);
+  }
+  .help p {
+    margin-top: var(--sp-2);
+    color: var(--text-2);
+  }
+  .help h2 {
+    font-size: var(--fs-xl);
+  }
+</style>
+
+<script>
+  import { prepare, search, stem, type Guide, type Index } from '../../lib/search';
+
+  interface Hit extends Guide {
+    u: string;
+    i: string;
+    c: string;
+    l: string;
+    m: number;
+  }
+
+  const MAX = 30;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const box = $<HTMLInputElement>('sq');
+  const [stat, list, help, retry] = [$('stat'), $('results'), $('help'), $('retry')];
+  let index: Index<Hit> | undefined;
+
+  const el = (tag: string, className = '', text = '') => {
+    const e = document.createElement(tag);
+    if (className) e.className = className;
+    e.textContent = text;
+    return e;
+  };
+
+  /** Text with the matched words marked. Text nodes only, never HTML. */
+  function marked(tag: string, text: string, stems: string[]) {
+    const out = el(tag);
+    for (const part of text.split(/([A-Za-z0-9.+#]+)/)) {
+      const w = part.toLowerCase();
+      const hit = stems.some((s) => s && (stem(w) === s || (s.length > 2 && w.startsWith(s))));
+      out.append(hit ? el('mark', '', part) : part);
+    }
+    return out;
+  }
+
+  /** Same markup as ArticleRow.astro. */
+  function row(g: Hit, stems: string[]) {
+    const li = el('li', 'row');
+    const body = el('div');
+    const a = marked('a', g.t, stems) as HTMLAnchorElement;
+    a.href = g.u;
+    const h = el('h3');
+    h.append(a);
+    const sum = marked('p', g.s, stems);
+    sum.className = 'row-sum';
+    const meta = el('p', 'row-meta');
+    const cat = el('span', 'cat', g.l);
+    cat.dataset.c = g.c;
+    meta.append(cat, ` · ${g.m} min read`);
+    body.append(h, sum, meta);
+    const img = document.createElement('img');
+    Object.assign(img, { loading: 'lazy', alt: '', width: 144, height: 90, src: g.i });
+    li.append(body, img);
+    return li;
+  }
+
+  function draw() {
+    if (!index) return;
+    const q = box.value.trim();
+    const r = search(index, q);
+    const hits = r.hits.slice(0, MAX);
+    list.replaceChildren(...hits.map((g) => row(g, r.terms.map(stem))));
+    document.title = `${q ? `${q} – ` : ''}Search | Qivy`;
+    stat.textContent = !q
+      ? 'Type a task, a program or an error message.'
+      : !hits.length
+        ? `Nothing found for “${q}”`
+        : r.loose
+          ? `No guide has every word of “${q}”. These are the closest.`
+          : r.hits.length > MAX
+            ? `Showing the best ${MAX} of ${r.hits.length} results for “${q}”`
+            : `${hits.length} result${hits.length === 1 ? '' : 's'} for “${q}”`;
+    help.hidden = hits.length > 0;
+    $('help-h').textContent = q ? 'Try fewer or simpler words' : 'Browse instead';
+    $('help-p').hidden = !q;
+  }
+
+  async function load() {
+    retry.hidden = true;
+    stat.textContent = 'Loading the guides…';
+    try {
+      const res = await fetch('/search.json');
+      if (!res.ok) throw new Error(String(res.status));
+      index = prepare((await res.json()) as Hit[]);
+      draw();
+    } catch {
+      stat.textContent = 'Search could not load. Check your connection and try again.';
+      retry.hidden = false;
+    }
+  }
+
+  const keep = () => {
+    const q = box.value.trim();
+    history.replaceState(null, '', q ? `/search/?q=${encodeURIComponent(q)}` : '/search/');
+  };
+
+  box.value = new URLSearchParams(location.search).get('q') ?? '';
+  box.addEventListener('input', () => {
+    draw();
+    keep();
+  });
+  box.form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    draw();
+    keep();
+    box.blur(); // Puts the phone keyboard away so the results are visible.
+  });
+  retry.addEventListener('click', load);
+  if (!box.value) box.focus();
+  load();
+</script>

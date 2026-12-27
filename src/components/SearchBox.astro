@@ -1,0 +1,26 @@
+---
+/**
+ * The search form. A plain GET to /search/, so it submits without JavaScript;
+ * the search page does the rest.
+ */
+export interface Props {
+  id: string;
+  /** Names the landmark, so two search boxes on a page can be told apart. */
+  label: string;
+  placeholder: string;
+  /** The large version, with a visible button. */
+  big?: boolean;
+}
+const { id, label, placeholder, big = false } = Astro.props;
+---
+
+<form class:list={['find', { 'find--big': big }]} role="search" aria-label={label} action="/search/">
+  <label class="sr-only" for={id}>Search all guides</label>
+  <span class="find-field">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
+    </svg>
+    <input id={id} type="search" name="q" placeholder={placeholder} autocomplete="off" />
+  </span>
+  {big && <button class="btn btn--primary" type="submit">Search</button>}
+</form>
