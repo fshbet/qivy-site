@@ -142,6 +142,13 @@ const PAIRS = [
   ['light: field edge on bg', L.field, L.bg, 'ui'],
   ['light: search match', L.text2, over(L.accent, 0.1, L.bg), 'body'],
 
+  // The front page's navy band, the same in both themes.
+  ['front page: heading', '#F2F4F8', '#101A3A', 'body'],
+  ['front page: text', '#BCC5DA', '#101A3A', 'body'],
+  ['front page: button', '#101A3A', '#8B9BFF', 'body'],
+  ['front page: placeholder', '#495468', '#FFFFFF', 'body'],
+  ['front page: focus ring', '#8B9BFF', '#101A3A', 'ui'],
+
   // Accent text on an accent tint over the page background.
   // These are the pairs that actually render, and the ones axe checks.
   ['badge ai (dark)', C.accent, over(C.accent, 0.12, C.bg), 'body'],

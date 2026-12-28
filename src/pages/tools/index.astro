@@ -64,7 +64,7 @@ const breadcrumbSchema = {
           <div class="grid">
             {g.items.map((t) => (
               <article class="tool">
-                <h3>{t.data.name}</h3>
+                <h3 id={t.id}>{t.data.name}</h3>
                 <p class="desc">{t.data.description}</p>
                 <dl>
                   <dt>Main use case</dt>

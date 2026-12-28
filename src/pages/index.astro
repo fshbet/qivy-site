@@ -1,22 +1,43 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ArticleRow from '../components/ArticleRow.astro';
 import SearchBox from '../components/SearchBox.astro';
 import {
   CATEGORY_META,
+  articlePath,
+  getArticlesByCategory,
   getFeedArticles,
   getPublishedArticles,
   topicsOf,
 } from '../lib/content';
 
 const total = (await getPublishedArticles()).length;
-const feed = await getFeedArticles();
-const topics = topicsOf(feed, 5).slice(0, 7);
-const sections = (['ai', 'automation', 'tips'] as const).map((c) => ({
-  c,
-  label: CATEGORY_META[c].label,
-  count: feed.filter((a) => a.data.category === c).length,
-}));
+const topics = topicsOf(await getFeedArticles(), 5).slice(0, 8);
+const tools = (await getCollection('tools')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+
+// A library index, not a feed: every section is on the page at once, and the
+// six guides under each are its newest.
+const shelves = [
+  ...(await Promise.all(
+    (['ai', 'automation', 'tips'] as const).map(async (c) => {
+      const all = await getArticlesByCategory(c);
+      return {
+        href: `/${c}/`,
+        label: CATEGORY_META[c].label,
+        blurb: CATEGORY_META[c].blurb,
+        more: `All ${all.length} guides`,
+        items: all.slice(0, 6).map((a) => ({ href: articlePath(a), title: a.data.title })),
+      };
+    }),
+  )),
+  {
+    href: '/tools/',
+    label: 'Tools',
+    blurb: 'Software worth knowing about, what each one is for, and the date its price was checked.',
+    more: `All ${tools.length} tools`,
+    items: tools.slice(0, 6).map((t) => ({ href: `/tools/#${t.id}`, title: t.data.name })),
+  },
+];
 
 const siteSchema = {
   '@context': 'https://schema.org',
@@ -35,98 +56,194 @@ const siteSchema = {
   description="Practical AI tools, intelligent automation and simple technology tips that help you work smarter, save time and do more."
   schemas={[siteSchema]}
 >
-  <section class="top wrap">
-    <h1>What do you want to get done?</h1>
-    <p class="lede">
-      {total} short guides to AI, automation and everyday tech. Most take one or
-      two minutes to read.
-    </p>
-    <SearchBox id="hq" label="All guides" placeholder="Try “rename files”" big />
-    <div class="chips">
-      <span>Browse a topic</span>
-      {topics.map((t) => <a class="chip" href={`/search/?q=${encodeURIComponent(t.label)}`}>{t.label}</a>)}
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <h1>Practical guides to AI, automation and everyday tech</h1>
+        <p class="lede">
+          {total} short guides. Look up a task, follow the steps, and get on
+          with your work.
+        </p>
+        <SearchBox id="hq" label="All guides" placeholder="Search for a task" big />
+      </div>
+      <nav class="topics" aria-labelledby="topics-h">
+        <h2 id="topics-h">Common topics</h2>
+        <ul>
+          {topics.map((t) => <li><a href={`/search/?q=${encodeURIComponent(t.label)}`}>{t.label}</a></li>)}
+        </ul>
+      </nav>
     </div>
   </section>
 
-  <div class="cols wrap">
-    <section aria-labelledby="latest-h">
-      <h2 id="latest-h">Latest guides</h2>
-      <ul class="rows">
-        {feed.slice(0, 10).map((a) => <ArticleRow article={a} />)}
-      </ul>
-    </section>
+  <div class="wrap">
+    {shelves.map((s) => (
+      <section class="shelf" aria-labelledby={`s${s.href.replaceAll('/', '-')}h`}>
+        <div>
+          <h2 id={`s${s.href.replaceAll('/', '-')}h`}>{s.label}</h2>
+          <p>{s.blurb}</p>
+          <a class="more" href={s.href}>{s.more}</a>
+        </div>
+        <ul>
+          {s.items.map((i) => <li><a href={i.href}>{i.title}</a></li>)}
+        </ul>
+      </section>
+    ))}
 
-    <aside class="side" aria-labelledby="side-h">
-      <h2 id="side-h">Browse by section</h2>
-      <ul>
-        {sections.map((s) => (
-          <li>
-            <a class="sect" href={`/${s.c}/`}>
-              <span class="cat" data-c={s.c}>{s.label}</span>
-              <span class="n">{s.count} guides</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p>
-        Looking for software? The <a href="/tools/">tools page</a> lists what
-        each one is for and when its price was checked.
-      </p>
-    </aside>
+    <section class="trust" aria-labelledby="trust-h">
+      <h2 id="trust-h">Know what you are reading</h2>
+      <dl>
+        <div>
+          <dt>Tested</dt>
+          <dd>Someone ran the steps in this guide.</dd>
+        </div>
+        <div>
+          <dt>Researched</dt>
+          <dd>Written from published documentation, usually by AI. Nobody has run the steps, so the sources are linked for you to check.</dd>
+        </div>
+        <div>
+          <dt>Free to read</dt>
+          <dd>No account, no adverts and no cookies.</dd>
+        </div>
+      </dl>
+      <a class="more" href="/about/">How Qivy works</a>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
-  .top {
-    padding-block: clamp(2rem, 5vw, 3.5rem) 1.75rem;
-  }
-  .top .lede {
-    margin-top: var(--sp-3);
-  }
-  .cols {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 17rem;
-    align-items: start;
-    gap: clamp(2rem, 5vw, 4rem);
-  }
-  .side {
-    position: sticky;
-    top: calc(var(--header-h) + var(--sp-5));
-  }
-  .side h2 {
-    font-size: 1.125rem;
-  }
-  .sect {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--sp-4);
-    padding-block: 0.8rem;
+  /* Navy in both themes, so the page opens the same way for everyone. These
+     are the dark theme's own colours, measured in check-contrast.mjs. */
+  .hero {
+    --bg: #101a3a;
+    --text: #f2f4f8;
+    --text-2: #bcc5da;
+    --accent: #8b9bff;
+    color: var(--text);
+    background: var(--bg);
     border-bottom: 1px solid var(--bd);
   }
-  .sect:hover .cat {
+  .hero-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: end;
+    gap: clamp(2rem, 6vw, 5rem);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .hero .lede {
+    margin-top: var(--sp-4);
+  }
+  .hero :global(.find-field input) {
+    color: #0d1320;
+    background: #fff;
+    border-color: #fff;
+  }
+  .hero :global(.find-field input::placeholder),
+  .hero :global(.find-field svg) {
+    color: #495468;
+  }
+  .topics h2 {
+    font-size: var(--fs-base);
+    letter-spacing: 0;
+  }
+  .topics ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--sp-5);
+    margin-top: var(--sp-2);
+  }
+  .topics a {
+    display: block;
+    padding-block: 0.55rem;
+    color: var(--text-2);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .topics a:hover {
+    color: var(--text);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .n {
-    color: var(--text-3);
+
+  .shelf {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: var(--sp-5) clamp(2rem, 6vw, 5rem);
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--bd-md);
   }
-  .side p {
-    margin-top: var(--sp-5);
-    font-size: var(--fs-sm);
+  .shelf p {
+    margin-top: var(--sp-2);
     color: var(--text-2);
   }
-  .side p a {
+  .more {
+    display: inline-block;
+    margin-top: var(--sp-2);
+    padding-block: var(--sp-2);
     color: var(--accent);
     font-weight: 700;
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .more:hover {
+    text-decoration-thickness: 2px;
+  }
+  .shelf ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--sp-6);
+    align-content: start;
+    /* Level the first titles with the section heading beside them. */
+    margin-top: -0.6rem;
+  }
+  .shelf li {
+    border-top: 1px solid var(--bd);
+  }
+  .shelf li:nth-child(-n + 2) {
+    border-top: 0;
+  }
+  .shelf li a {
+    display: block;
+    padding-block: 0.8rem;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .shelf li a:hover {
+    color: var(--accent);
+    text-decoration: underline;
     text-underline-offset: 3px;
   }
-  @media (max-width: 52rem) {
-    .cols {
+
+  .trust {
+    padding-block: clamp(2rem, 4vw, 3rem) 0;
+  }
+  .trust dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-5) clamp(1.5rem, 4vw, 3rem);
+    margin-top: var(--sp-4);
+  }
+  .trust dt {
+    font-weight: 700;
+  }
+  .trust dd {
+    margin-top: var(--sp-1);
+    color: var(--text-2);
+  }
+
+  @media (max-width: 56rem) {
+    .hero-in,
+    .shelf,
+    .trust dl {
       grid-template-columns: minmax(0, 1fr);
     }
-    .side {
-      position: static;
+  }
+  @media (max-width: 40rem) {
+    .shelf ul {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 0;
+    }
+    .shelf li:nth-child(2) {
+      border-top: 1px solid var(--bd);
     }
   }
 </style>

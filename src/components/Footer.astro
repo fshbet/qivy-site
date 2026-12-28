@@ -1,53 +1,90 @@
 ---
 const year = new Date().getFullYear();
-const links = [
-  { href: '/tools/', label: 'Tools' },
-  { href: '/maker/', label: 'Maker archive' },
-  { href: '/about/', label: 'About' },
-  { href: '/about/#contact', label: 'Contact' },
-  { href: '/privacy/', label: 'Privacy' },
-  { href: '/terms/', label: 'Terms' },
-  { href: '/rss.xml', label: 'Follow by RSS' },
+const groups = [
+  {
+    label: 'Guides',
+    links: [
+      { href: '/ai/', label: 'AI' },
+      { href: '/automation/', label: 'Automation' },
+      { href: '/tips/', label: 'Tips & Tricks' },
+      { href: '/tools/', label: 'Tools' },
+      { href: '/maker/', label: 'Maker archive' },
+    ],
+  },
+  {
+    label: 'About',
+    links: [
+      { href: '/about/', label: 'How Qivy works' },
+      { href: '/about/#contact', label: 'Contact' },
+      { href: '/privacy/', label: 'Privacy' },
+      { href: '/terms/', label: 'Terms' },
+      { href: '/rss.xml', label: 'Follow by RSS' },
+    ],
+  },
 ];
 ---
 
 <footer>
   <div class="wrap">
-    <nav aria-label="Footer">
-      <ul>
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-      </ul>
-    </nav>
-    <p>© {year} Qivy</p>
+    <div>
+      <p class="brand">Qivy</p>
+      <p>Practical guides to AI, automation and everyday tech.</p>
+      <p>© {year} Qivy</p>
+    </div>
+    {groups.map((g) => (
+      <nav aria-label={g.label}>
+        <h2>{g.label}</h2>
+        <ul>
+          {g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+    ))}
   </div>
 </footer>
 
 <style>
   footer {
     margin-top: var(--sp-8);
-    padding-block: var(--sp-5);
+    padding-block: var(--sp-7);
     color: var(--text-2);
     background: var(--bg-2);
     border-top: 1px solid var(--bd);
   }
   .wrap {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--sp-3) var(--sp-5);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10rem 10rem;
+    gap: var(--sp-6);
   }
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--sp-5);
+  p + p {
+    margin-top: var(--sp-2);
+  }
+  .brand,
+  h2 {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--text);
   }
   a {
     display: block;
-    padding-block: var(--sp-2);
+    padding-block: var(--sp-1);
+  }
+  h2 + ul {
+    margin-top: var(--sp-1);
   }
   a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  @media (max-width: 40rem) {
+    .wrap {
+      grid-template-columns: 1fr 1fr;
+    }
+    .wrap > div {
+      grid-column: 1 / -1;
+    }
+    a {
+      padding-block: var(--sp-2);
+    }
   }
 </style>

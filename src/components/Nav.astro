@@ -31,9 +31,12 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     </ul>
 
     <div class="actions">
-      <div class="top-search">
-        <SearchBox id="tq" label="Site" placeholder="Search guides" />
-      </div>
+      {/* The front page has its own, larger one just below. */}
+      {path !== '/' && (
+        <div class="top-search">
+          <SearchBox id="tq" label="Site" placeholder="Search guides" />
+        </div>
+      )}
       <a class="icon-btn search-link" href="/search/" aria-label="Search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
@@ -115,6 +118,7 @@ const isActive = (href: string) => path === href || path.startsWith(href);
   .links {
     display: flex;
     gap: var(--sp-5);
+    margin-left: var(--sp-3);
     align-items: center;
   }
   .links a {
