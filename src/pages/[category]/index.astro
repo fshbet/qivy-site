@@ -63,16 +63,6 @@ const breadcrumbSchema = {
     <p class="lede">{meta.blurb}</p>
 
     {
-      isMaker && (
-        <aside class="archive-note">
-          <strong>This is an archive.</strong> 3D printing was Qivy's earlier
-          focus. These articles are kept because they are still useful — they
-          are no longer what the site is about.
-        </aside>
-      )
-    }
-
-    {
       filamentCount > 0 && (
         <a class="kb-link" href="/maker/filaments/">
           <span>
@@ -139,14 +129,6 @@ const breadcrumbSchema = {
   }
   #more {
     margin-block: var(--sp-5);
-  }
-
-  .archive-note {
-    margin-top: var(--sp-5);
-    padding: var(--sp-4) var(--sp-5);
-    background: var(--accent-4-soft);
-    border-radius: var(--r);
-    max-width: 44rem;
   }
 
   .kb-link {
