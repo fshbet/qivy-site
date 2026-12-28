@@ -7,49 +7,9 @@
       "source": "https://docs.ollama.com/capabilities/embeddings"
     },
     {
-      "category": "automation",
-      "topic": "Convert a folder of Word files to PDF in one command",
-      "source": "https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html"
-    },
-    {
-      "category": "ai",
-      "topic": "Save a custom assistant as an Ollama Modelfile",
-      "source": "https://docs.ollama.com/modelfile"
-    },
-    {
-      "category": "tips",
-      "topic": "Prove a download arrived intact",
-      "source": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash"
-    },
-    {
-      "category": "ai",
-      "topic": "Give a local model a longer memory with one setting",
-      "source": "https://docs.ollama.com/context-length"
-    },
-    {
-      "category": "automation",
-      "topic": "Turn a Markdown file into a Word document",
-      "source": "https://pandoc.org/getting-started.html"
-    },
-    {
       "category": "ai",
       "topic": "Unload a local model to free its memory straight away",
       "source": "https://docs.ollama.com/faq"
-    },
-    {
-      "category": "automation",
-      "topic": "Download every address listed in a text file",
-      "source": "https://curl.se/docs/manpage.html"
-    },
-    {
-      "category": "ai",
-      "topic": "Get repeatable answers from a local model with a fixed seed",
-      "source": "https://docs.ollama.com/modelfile"
-    },
-    {
-      "category": "tips",
-      "topic": "Snap four windows into a tidy grid",
-      "source": "https://support.microsoft.com/en-us/windows/experience/snap-your-windows"
     },
     {
       "category": "ai",
