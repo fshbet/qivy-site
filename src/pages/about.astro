@@ -81,17 +81,23 @@ const breadcrumbSchema = {
           from doing it, not reading about it.
         </li>
         <li>
-          <strong>Researched</strong> — verified against official
-          documentation, but not personally run. The sources are listed at the
-          bottom of the article so you can check them yourself.
+          <strong>Researched</strong> — written from published
+          documentation, but nobody has run the steps. The sources are listed
+          at the bottom of the article so you can check them yourself.
         </li>
       </ul>
       <p>
-        That distinction matters because part of Qivy's publishing is assisted
-        by automation, and being straight about it is the whole point. A
-        drafted article is never marked <em>Tested</em> — only a human who
-        actually ran the steps can set that. Nothing is published without a
-        person reading it first.
+        That distinction matters because most new articles are drafted by AI
+        and published automatically, usually without a person reading them
+        first. An AI draft is never marked <em>Tested</em> — only a human who
+        actually ran the steps can set that.
+      </p>
+      <p>
+        Before a draft goes live, automatic checks stop it if a link in it is
+        dead, if it contains unsafe page code, or if it appears to claim
+        first-hand experience. Those checks cannot tell whether every fact is
+        right, so look at the sources before relying on a step that matters,
+        and <a href="#contact">report anything that is wrong</a>.
       </p>
       <p>What Qivy will not do: invent benchmarks, invent pricing, invent
       personal experience, rewrite someone else's article, or publish old
@@ -119,10 +125,9 @@ const breadcrumbSchema = {
         guides.
       </p>
       <p>
-        Publishing works through pull requests: a draft arrives as a proposed
-        change, gets reviewed and edited, and goes live when it is merged.
-        That gives every article a review step and a permanent history,
-        without a content management system to maintain.
+        A scheduled job drafts new articles, runs the checks described above
+        and publishes the ones that pass. Every article is a file in a public
+        repository, so each change to it leaves a permanent history.
       </p>
 
       <h2 id="contact">Contact</h2>
