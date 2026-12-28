@@ -26,7 +26,9 @@ Think of it like handing someone one page from a folder instead of the whole cab
 
 Install pandas, a free Python tool for working with tables of data, and openpyxl, which lets pandas read Excel files:
 
+```bash
 pip install pandas openpyxl
+```
 
 Save this script as `read_slice.py` in the same folder as your spreadsheet:
 
@@ -42,7 +44,9 @@ Change `"data.xlsx"` to your file name. Change `"status"` to your column name, a
 
 Run the script:
 
+```bash
 python read_slice.py
+```
 
 The terminal — the black box where you type commands — prints only the rows and columns you chose, with no extra formatting.
 

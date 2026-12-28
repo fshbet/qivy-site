@@ -40,9 +40,13 @@ Reference: [Ollama model library](https://ollama.com/library)
 ## Try a model and step down if it struggles
 1. Open a terminal or command prompt.
 2. Run a small model first:
+   ```bash
    ollama run phi3:mini
+   ```
 3. If it answers quickly and your computer stays responsive, try a larger model:
+   ```bash
    ollama run llama3.2:3b
+   ```
 4. If the computer slows to a crawl or the program crashes, stop and choose a smaller model or a more heavily quantised version.
 
 Expected result: the model starts, replies to your prompt, and your computer remains usable while it runs.

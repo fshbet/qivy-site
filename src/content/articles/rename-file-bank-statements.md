@@ -83,7 +83,9 @@ Replace `imap.example.com` with your email provider's IMAP server. Replace the e
 ## Run it
 Open a terminal or command prompt, the text-based way to run programs on your computer, and run:
 
+```bash
 python file_statements.py
+```
 
 The script prints the name of each file it saves.
 

@@ -28,7 +28,9 @@ Reference: [OAuth 2.0 Refresh Token Grant](https://oauth.net/2/grant-types/refre
 Install the requests-oauthlib library. It wraps Python's requests library and handles OAuth 2.0 token refreshes automatically.
 
 1. Open a terminal and run:
+   ```bash
    pip install requests-oauthlib
+   ```
 
 2. Save your current token details in a file called `token.json`. You get this token from your API provider's OAuth setup. It should look like this:
    ```json
@@ -75,7 +77,9 @@ Install the requests-oauthlib library. It wraps Python's requests library and ha
    ```
 
 4. Run the script:
+   ```bash
    python your_script.py
+   ```
 
 Reference: [requests-oauthlib documentation](https://requests-oauthlib.readthedocs.io/en/latest/)
 

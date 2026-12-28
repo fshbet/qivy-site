@@ -23,6 +23,7 @@ import {
   checkSources,
   dangerousHtml,
   firstPersonHits,
+  unfencedCommands,
   publishedLinks,
   commitFile,
 } from './src/pipeline.js';
@@ -782,7 +783,7 @@ async function token(claims = {}, { kid = 'key-1', breakSignature = false, rawSi
   if (rawSignature !== null) return `${head}.${body}.${rawSignature}`;
   const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', pair.privateKey, new TextEncoder().encode(`${head}.${body}`));
   const encoded = b64u(sig);
-  return `${head}.${body}.${breakSignature ? `A${encoded.slice(1)}` : encoded}`;
+  return `${head}.${body}.${breakSignature ? `${encoded[0] === 'A' ? 'B' : 'A'}${encoded.slice(1)}` : encoded}`;
 }
 
 const asRequest = (t) =>
@@ -952,6 +953,33 @@ for (const body of [
 ]) {
   test(`still a claim: ${body.slice(0, 45)}`, () => assert.notDeepEqual(firstPersonHits(body), []));
 }
+
+// Lines that reached the live site as broken text, and one flag in a sentence.
+for (const body of [
+  '3. Run the command:\n   libreoffice --headless --convert-to pdf *.docx',
+  'pip install pandas openpyxl',
+  'Next, create the batch:\n\ncurl https://a.test/v1 -H "Authorization: Bearer x"',
+  'git commit -m "fix: one thing"',
+  '$env:OPENAI_API_KEY="sk-..."',
+  'The --cached flag shows staged changes.',
+]) {
+  test(`plain-text command: ${body.slice(0, 40).replace(/\n/g, ' ')}`, () => assert.notDeepEqual(unfencedCommands(body), []));
+}
+
+for (const body of [
+  '1. Run this:\n   ```bash\n   libreoffice --headless *.docx\n   ```',
+  'The `--cached` flag shows staged changes.',
+  'ffmpeg is a free command-line tool. Download it first.',
+  "pip is Python's installer for extra code libraries.",
+  'Two dashes -- like these -- are punctuation.',
+]) {
+  test(`not a loose command: ${body.slice(0, 40).replace(/\n/g, ' ')}`, () => assert.deepEqual(unfencedCommands(body), []));
+}
+
+test('a loose command holds the draft for a person', () => {
+  const d = validateDraft(JSON.stringify({ ...good, body: `${good.body}\n\npip install requests` }), opts);
+  assert.ok(d.warnings.some((w) => /plain text/.test(w)));
+});
 
 await atest('source checks say what they are, on HEAD and on the GET after it', async () => {
   // gnu.org refuses the default user-agent for real and invented pages alike,

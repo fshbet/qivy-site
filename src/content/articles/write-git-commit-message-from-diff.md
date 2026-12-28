@@ -26,7 +26,7 @@ git add filename.js
 git diff --cached
 ```
 
-The --cached flag tells Git to show only the changes you have staged, meaning marked ready to save. Copy the output.
+The `--cached` flag tells Git to show only the changes you have staged, meaning marked ready to save. Copy the output.
 
 Comparison: It is like showing someone only the pages you edited in a printed document, not the whole book.
 

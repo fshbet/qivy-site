@@ -16,6 +16,9 @@ export default defineConfig({
   ],
 
   markdown: {
+    // Leave quotes and hyphens as written. The default turned "--flag" into a
+    // long dash wherever a command was not in a code block, which broke it.
+    smartypants: false,
     shikiConfig: {
       theme: 'github-dark-default',
       wrap: false,

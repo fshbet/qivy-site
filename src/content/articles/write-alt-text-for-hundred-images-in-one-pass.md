@@ -27,10 +27,14 @@ Reference: [Vision guide](https://platform.openai.com/docs/guides/vision)
 Sign up at platform.openai.com. Create a secret key and copy it. Do not paste it into chat or upload it to GitHub. Store it as an environment variable—a named value your operating system keeps so programs can read it—so the script can read it without you typing it each time.
 
 On Mac or Linux:
+```bash
 export OPENAI_API_KEY="sk-..."
+```
 
 On Windows PowerShell:
+```powershell
 $env:OPENAI_API_KEY="sk-..."
+```
 
 Replace sk-... with your actual key. You only need to do this once per session.
 Reference: [Quickstart](https://platform.openai.com/docs/quickstart)
@@ -39,7 +43,9 @@ Reference: [Quickstart](https://platform.openai.com/docs/quickstart)
 Save the following code as `make_alt_text.py` in the same folder as your `images` folder. It reads every image, asks the vision model for a short description, and saves the results to `alt-text.csv`.
 
 You will need the `requests` library. Install it with:
+```bash
 pip install requests
+```
 
 ```python
 import base64
@@ -101,7 +107,9 @@ if __name__ == '__main__':
 ```
 
 Base64 turns the image file into text so it can travel inside the API message. Run the script with:
+```bash
 python make_alt_text.py
+```
 
 If `python` is not recognised, try `python3`.
 Reference: [Chat completions API reference](https://platform.openai.com/docs/api-reference/chat/create)

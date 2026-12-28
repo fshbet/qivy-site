@@ -24,12 +24,16 @@ Install jq using your package manager, or download the binary from the official 
 
 1. On Debian or Ubuntu, run:
 
+   ```bash
    sudo apt update
    sudo apt install jq
+   ```
 
 2. On macOS with Homebrew, run:
 
+   ```bash
    brew install jq
+   ```
 
 Reference: [jq manual](https://jqlang.github.io/jq/manual/)
 
@@ -37,7 +41,9 @@ Reference: [jq manual](https://jqlang.github.io/jq/manual/)
 
 A pipe (the `|` symbol) sends the output of one command into another. Pass your JSON into jq and give it a path. The dot means the object, so `.name` means the field called name.
 
+```bash
 echo '{"name":"Avi","city":"Pune"}' | jq '.name'
+```
 
 Expected output:
 
@@ -49,7 +55,9 @@ Reference: [jq manual](https://jqlang.github.io/jq/manual/)
 
 Use dots to step through each box.
 
+```bash
 echo '{"user":{"email":"avi@example.in"}}' | jq '.user.email'
+```
 
 This tells jq to go into user, then take email.
 
@@ -59,7 +67,9 @@ Reference: [jq manual](https://jqlang.github.io/jq/manual/)
 
 A list in JSON is called an array. Items are numbered starting at 0.
 
+```bash
 echo '{"tags":["india","automation"]}' | jq '.tags[0]'
+```
 
 Expected output:
 
@@ -71,7 +81,9 @@ Reference: [jq manual](https://jqlang.github.io/jq/manual/)
 
 Add `-r` for raw output. This removes the quotation marks around text values.
 
+```bash
 echo '{"name":"Avi"}' | jq -r '.name'
+```
 
 Output:
 

@@ -59,7 +59,9 @@ Reference: [pathlib.Path.replace](https://docs.python.org/3/library/pathlib.html
 ## Run the script
 Open a terminal or command prompt — a text-based way to give your computer commands. Type:
 
+```bash
 python sort_files.py
+```
 
 If your computer says python is not found, type python3 instead.
 

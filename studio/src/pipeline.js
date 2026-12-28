@@ -46,6 +46,11 @@ export const SYSTEM_PROMPT = [
   '- Any example containing <tags>, HTML, XML or JSX MUST sit inside a triple-backtick fence.',
   '- Markdown passes raw tags straight through as real HTML. On the published page the tags vanish and only the text between them shows, so an article demonstrating tags loses the very thing it is demonstrating. It looks perfect in the editor and broken on the site.',
   '',
+  'FENCE EVERY COMMAND:',
+  '- Any command, config or output the reader will type, paste or compare MUST sit inside a triple-backtick fence, even one short line, and even inside a numbered step. Indent the fence to match the step.',
+  '- A flag or file name mentioned in a sentence goes in single backticks: `--headless`.',
+  '- Say which system a command is for. If it does not work in Windows PowerShell, say so and give the PowerShell version when you are sure of it.',
+  '',
   'FRESH, NOT RECYCLED:',
   '- Describe how the tool behaves now. If you are not sure whether a detail is still current, leave it out and point the reader at the documentation instead.',
   '- Do not write a listicle of things the reader already knows. The angle has to be something they can act on.',
@@ -432,6 +437,24 @@ function isSafeLink(url) {
   return /^(https?:\/\/|mailto:)/i.test(url) || /^[^:&\\%]*([/?#]|$)/.test(url);
 }
 
+// A command written as ordinary text. The site drew "--headless" as a long
+// dash and straight quotes as curly ones, so the command failed for anyone who
+// pasted it, and it had no copy button. Fourteen live articles had one.
+//
+// ponytail: a list of common programs, not a shell parser. A command it does
+// not know slips through unless it has a --flag; add the name here if one does.
+const COMMAND_LINE =
+  /^[ \t>]*(?:[-*+] |\d+[.)] )?(?:(?:\$ |PS> ?)\S|(?:export [A-Z_]+=|\$env:\w+ ?=|echo ['"$])|(?:sudo |npx )?(?:cd|git|npm|npx|pip3?|python3?|node|curl|wget|docker|ollama|ssh|scp|brew|apt|winget|ls|mkdir|rm|mv|cp|grep|chmod|ffmpeg|libreoffice|soffice) (?!.*\w(?:\.(?:\s|$)|:$))\S).*$/gm;
+const LONG_FLAG = /(?<![\w-])--[a-z][\w-]*/g;
+
+/** Every command or --flag in this body that is not marked as code. */
+export function unfencedCommands(body) {
+  const prose = stripFences(body);
+  return [
+    ...new Set([...(prose.match(COMMAND_LINE) || []), ...(prose.match(LONG_FLAG) || [])]),
+  ].map((c) => c.trim().slice(0, 60));
+}
+
 // ─── Validation ─────────────────────────────────────────────────────────
 
 // Two patterns, because one of them has to be case-sensitive. The old single
@@ -579,6 +602,13 @@ export function validateDraft(raw, { category, topicSimilarity }) {
         'Markdown passes these through as real HTML, so on the page the tags ' +
         'vanish and only the text between them shows. Wrap the block in a ' +
         'triple-backtick fence before publishing.',
+    );
+  }
+  const commands = unfencedCommands(body);
+  if (commands.length) {
+    warnings.push(
+      `Commands written as plain text (${commands.slice(0, 3).join(' | ')}). Put each command ` +
+        'in a triple-backtick fence and each flag in backticks before publishing.',
     );
   }
   const words = body.trim().split(/\s+/).length;

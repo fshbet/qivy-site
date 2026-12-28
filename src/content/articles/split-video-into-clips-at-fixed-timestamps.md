@@ -30,7 +30,9 @@ Reference: [FFmpeg main options](https://ffmpeg.org/ffmpeg.html#Main-options)
 ## Cut one clip
 Run this command, replacing the file names and times with your own:
 
+```bash
 ffmpeg -i long-video.mp4 -ss 00:01:30 -to 00:04:45 -c copy clip-one.mp4
+```
 
 Here is what each part does:
 - `-i long-video.mp4` is your input file.
@@ -41,7 +43,9 @@ Here is what each part does:
 
 If you need the cut to be frame-accurate, drop `-c copy` and let ffmpeg re-encode the video:
 
+```bash
 ffmpeg -i long-video.mp4 -ss 00:01:30 -to 00:04:45 clip-one-exact.mp4
+```
 
 This takes longer because ffmpeg has to rebuild the video, but the start and end points are precise.
 

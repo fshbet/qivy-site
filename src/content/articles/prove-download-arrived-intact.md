@@ -27,16 +27,24 @@ Get-FileHash reads a file and prints its hash. A hash is a short string created 
 
 Run this command, replacing the path with your downloaded file:
 
-`Get-FileHash -Path C:\Users\You\Downloads\example.iso -Algorithm SHA256`
+```powershell
+Get-FileHash -Path C:\Users\You\Downloads\example.iso -Algorithm SHA256
+```
 
-Look at the Hash value in the output.
+Look at the Hash value in the output. If the publisher lists MD5 or SHA1 instead, change `SHA256` to that name. The two hashes must be the same type.
 
 Reference: [Get-FileHash](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash)
 
 ## Compare the two hashes
-Compare the PowerShell hash with the publisher's hash, character by character. If they match exactly, the file arrived intact. If even one character differs, delete the file and download it again. Do not open or run it.
+Compare the PowerShell hash with the publisher's hash. Capital and small letters do not matter. To let PowerShell compare them, paste the publisher's hash between the last quotes:
+
+```powershell
+(Get-FileHash -Path C:\Users\You\Downloads\example.iso -Algorithm SHA256).Hash -eq "PASTE HASH HERE"
+```
+
+`True` means the file arrived intact. `False` means something differs, so delete the file and download it again. Do not open or run it.
 
 ## Expected result
-PowerShell prints a hash that matches the publisher's hash exactly. If they differ, the download is corrupted or tampered with.
+PowerShell prints `True`. Your copy is the same as the one the publisher made the hash from.
 
-A matching hash means you can trust the file. A mismatch means you should not use it.
+A matching hash does not prove the file is safe. If someone changed both the file and the hash on the download page, they would still match. Take the hash from the publisher's own site, and prefer SHA-256, because MD5 and SHA1 are no longer considered secure against tampering.
