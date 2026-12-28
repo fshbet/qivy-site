@@ -25,9 +25,8 @@ on:
         default: '5'
 
 # Least privilege, but contents:write is unavoidable: the whole job is to
-# commit articles. id-token:write is what the Claude action needs for its
-# default GitHub App authentication, and what deploy-pages uses to prove it
-# is allowed to publish. pages:write is for the deploy job at the bottom.
+# commit articles. id-token:write is what deploy-pages uses to prove it is
+# allowed to publish. pages:write is for the deploy job at the bottom.
 permissions:
   contents: write
   id-token: write
@@ -83,9 +82,15 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Without this the action asks for a token from the Claude GitHub
+          # App, which is not installed here, and stops before writing
+          # anything. This one is GitHub's own: it covers only this repository
+          # and expires with the job.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: 'Read pipeline/PROMPT.md and follow it exactly. It is your complete brief.'
           claude_args: |
             --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch"
+            --disallowedTools "Read(./.git/**),Edit(./.git/**),Edit(./.github/**),Read(//proc/**)"
 
       # Validates whatever Claude left behind. Exits non-zero when the inbox
       # was empty or nothing in it was usable, which is what the fallback
