@@ -3,56 +3,6 @@
   "queue": [
     {
       "category": "ai",
-      "topic": "Search your own notes by meaning with local embeddings",
-      "source": "https://docs.ollama.com/capabilities/embeddings"
-    },
-    {
-      "category": "ai",
-      "topic": "Unload a local model to free its memory straight away",
-      "source": "https://docs.ollama.com/faq"
-    },
-    {
-      "category": "ai",
-      "topic": "Describe a photo on your own computer with a local vision model",
-      "source": "https://docs.ollama.com/capabilities/vision"
-    },
-    {
-      "category": "automation",
-      "topic": "Make a small GIF from a video clip",
-      "source": "https://ffmpeg.org/ffmpeg-filters.html"
-    },
-    {
-      "category": "ai",
-      "topic": "Transcribe a recording on your own computer with Whisper",
-      "source": "https://github.com/openai/whisper"
-    },
-    {
-      "category": "ai",
-      "topic": "Create subtitles for a video from its own speech",
-      "source": "https://github.com/openai/whisper"
-    },
-    {
-      "category": "automation",
-      "topic": "Make every recording play at the same loudness",
-      "source": "https://ffmpeg.org/ffmpeg-filters.html"
-    },
-    {
-      "category": "tips",
-      "topic": "Read a cluttered web page with Immersive Reader",
-      "source": "https://support.microsoft.com/en-us/edge/use-immersive-reader-in-microsoft-edge"
-    },
-    {
-      "category": "ai",
-      "topic": "Spot a prompt injection hidden in a web page",
-      "source": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
-    },
-    {
-      "category": "automation",
-      "topic": "Save a still picture from a video every ten seconds",
-      "source": "https://ffmpeg.org/ffmpeg.html"
-    },
-    {
-      "category": "ai",
       "topic": "What to look for in a model card",
       "source": "https://huggingface.co/docs/hub/en/model-cards"
     },
