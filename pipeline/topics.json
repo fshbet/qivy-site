@@ -2,56 +2,6 @@
   "note": "The drafting queue, in the repo so the workflow needs no database and no Cloudflare token. Oldest first is next up. Dedup history is NOT mirrored here: it is read from src/content/articles/*.md, which is the only place that cannot drift out of step with what is actually published. Topics are anchored to tools whose canonical documentation has sat at the same URL for years — Python's stdlib, git, ffmpeg, SQLite, jq, pandoc, PowerShell and Microsoft Learn — because drafts keep being lost to documentation URLs the model invented or that had moved. Categories are ai/automation/tips only: CONTENT_STRATEGY puts Maker at 0% of the homepage as a legacy archive, so the queue does not grow it. Interleaved so a day's five articles are not all from one section. `source` is an official page that was opened and passed checkSources when the topic was queued; the drafter is told to start from it.",
   "queue": [
     {
-      "category": "ai",
-      "topic": "What to look for in a model card",
-      "source": "https://huggingface.co/docs/hub/en/model-cards"
-    },
-    {
-      "category": "ai",
-      "topic": "Run a small language model in Python with nothing leaving your PC",
-      "source": "https://huggingface.co/docs/transformers/pipeline_tutorial"
-    },
-    {
-      "category": "automation",
-      "topic": "Remove location data from photos before sharing them",
-      "source": "https://exiftool.org/exiftool_pod.html"
-    },
-    {
-      "category": "ai",
-      "topic": "Draw a flowchart from a written process with Mermaid",
-      "source": "https://mermaid.js.org/syntax/flowchart.html"
-    },
-    {
-      "category": "tips",
-      "topic": "Paste text without its formatting",
-      "source": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows"
-    },
-    {
-      "category": "ai",
-      "topic": "Get the right Excel formula by describing it",
-      "source": "https://support.microsoft.com/en-us/excel/functions/xlookup-function"
-    },
-    {
-      "category": "automation",
-      "topic": "Split a huge CSV into one file per customer",
-      "source": "https://docs.python.org/3/library/csv.html"
-    },
-    {
-      "category": "ai",
-      "topic": "Get an SQL query from a question and test it on a copy",
-      "source": "https://www.sqlite.org/cli.html"
-    },
-    {
-      "category": "automation",
-      "topic": "Reshape a wide spreadsheet into long rows",
-      "source": "https://pandas.pydata.org/docs/reference/api/pandas.melt.html"
-    },
-    {
-      "category": "ai",
-      "topic": "Understand a PowerShell command before you paste it",
-      "source": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters"
-    },
-    {
       "category": "tips",
       "topic": "Give each task its own virtual desktop",
       "source": "https://support.microsoft.com/en-us/windows/experience/configure-multiple-desktops-in-windows"
