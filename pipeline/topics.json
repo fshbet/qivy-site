@@ -2,56 +2,6 @@
   "note": "The drafting queue, in the repo so the workflow needs no database and no Cloudflare token. Oldest first is next up. Dedup history is NOT mirrored here: it is read from src/content/articles/*.md, which is the only place that cannot drift out of step with what is actually published. Topics are anchored to tools whose canonical documentation has sat at the same URL for years — Python's stdlib, git, ffmpeg, SQLite, jq, pandoc, PowerShell and Microsoft Learn — because drafts keep being lost to documentation URLs the model invented or that had moved. Categories are ai/automation/tips only: CONTENT_STRATEGY puts Maker at 0% of the homepage as a legacy archive, so the queue does not grow it. Interleaved so a day's five articles are not all from one section. `source` is an official page that was opened and passed checkSources when the topic was queued; the drafter is told to start from it.",
   "queue": [
     {
-      "category": "tips",
-      "topic": "Give each task its own virtual desktop",
-      "source": "https://support.microsoft.com/en-us/windows/experience/configure-multiple-desktops-in-windows"
-    },
-    {
-      "category": "ai",
-      "topic": "Run your tests after every agent edit with a hook",
-      "source": "https://code.claude.com/docs/en/hooks-guide"
-    },
-    {
-      "category": "automation",
-      "topic": "Combine CSV files whose columns do not match",
-      "source": "https://pandas.pydata.org/docs/reference/api/pandas.concat.html"
-    },
-    {
-      "category": "ai",
-      "topic": "Undo everything a coding agent just changed with Git",
-      "source": "https://git-scm.com/docs/git-restore"
-    },
-    {
-      "category": "ai",
-      "topic": "Connect an AI assistant to one folder through MCP",
-      "source": "https://modelcontextprotocol.io/docs/develop/connect-local-servers"
-    },
-    {
-      "category": "automation",
-      "topic": "Block a bad commit with a Git hook",
-      "source": "https://git-scm.com/docs/githooks"
-    },
-    {
-      "category": "ai",
-      "topic": "Turn a photo of handwriting into typed text",
-      "source": "https://platform.claude.com/docs/en/build-with-claude/vision"
-    },
-    {
-      "category": "tips",
-      "topic": "Go back to an earlier version of a Word document",
-      "source": "https://support.microsoft.com/en-us/office/collab-files/view-previous-versions-of-office-files"
-    },
-    {
-      "category": "automation",
-      "topic": "Find dead links on your site with a short script",
-      "source": "https://docs.python.org/3/library/urllib.request.html"
-    },
-    {
-      "category": "ai",
-      "topic": "Check an AI's labels against fifty you marked yourself",
-      "source": "https://scikit-learn.org/stable/modules/model_evaluation.html"
-    },
-    {
       "category": "ai",
       "topic": "Group similar survey answers without reading every one",
       "source": "https://sbert.net/examples/sentence_transformer/applications/clustering/README.html"
