@@ -92,6 +92,23 @@ jobs:
             --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch"
             --disallowedTools "Read(./.git/**),Edit(./.git/**),Edit(./.github/**),Read(//proc/**)"
 
+      # The action only says "is_error:true". The reason is in its result file:
+      # an expired token, a usage limit. One short line of it goes on the run
+      # page, with anything shaped like a key removed. Never the whole file.
+      - name: Say why Claude stopped
+        if: steps.claude.outcome == 'failure'
+        continue-on-error: true
+        env:
+          RESULT_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          node -e '
+            const log = JSON.parse(require("fs").readFileSync(process.env.RESULT_FILE, "utf8"));
+            const end = log.filter((m) => m.type === "result").pop() || {};
+            const why = String(end.result || end.errors || "no reason given");
+            console.log("::error title=Claude stopped::" + why
+              .replace(/sk-[\w-]+|gh[a-z]_\w+/g, "[key]").replace(/\s+/g, " ").slice(0, 200));
+          '
+
       # Validates whatever Claude left behind. Exits non-zero when the inbox
       # was empty or nothing in it was usable, which is what the fallback
       # below keys off.
