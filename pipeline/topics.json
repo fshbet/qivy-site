@@ -3,58 +3,8 @@
   "queue": [
     {
       "category": "ai",
-      "topic": "Group similar survey answers without reading every one",
-      "source": "https://sbert.net/examples/sentence_transformer/applications/clustering/README.html"
-    },
-    {
-      "category": "automation",
-      "topic": "Give each Python project its own environment",
-      "source": "https://docs.python.org/3/library/venv.html"
-    },
-    {
-      "category": "ai",
-      "topic": "Find notes that say the same thing in different words",
-      "source": "https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html"
-    },
-    {
-      "category": "tips",
-      "topic": "Undo your last Git commit and keep the work",
-      "source": "https://git-scm.com/docs/git-reset"
-    },
-    {
-      "category": "ai",
-      "topic": "Compare prompts by score instead of by feel",
-      "source": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
-    },
-    {
-      "category": "automation",
-      "topic": "Add command-line options to a script",
-      "source": "https://docs.python.org/3/library/argparse.html"
-    },
-    {
-      "category": "ai",
       "topic": "Wrap pasted text in tags so a model knows what is data",
       "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-    },
-    {
-      "category": "automation",
-      "topic": "Spot duplicate files by their checksum",
-      "source": "https://docs.python.org/3/library/hashlib.html"
-    },
-    {
-      "category": "ai",
-      "topic": "Put the long document first and your question last",
-      "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-    },
-    {
-      "category": "tips",
-      "topic": "Edit many lines at once in VS Code",
-      "source": "https://code.visualstudio.com/docs/editing/codebasics"
-    },
-    {
-      "category": "ai",
-      "topic": "Tell whether an answer was cut off by its length limit",
-      "source": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
     },
     {
       "category": "automation",
