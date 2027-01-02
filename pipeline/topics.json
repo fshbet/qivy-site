@@ -2,56 +2,6 @@
   "note": "The drafting queue, in the repo so the workflow needs no database and no Cloudflare token. Oldest first is next up. Dedup history is NOT mirrored here: it is read from src/content/articles/*.md, which is the only place that cannot drift out of step with what is actually published. Topics are anchored to tools whose canonical documentation has sat at the same URL for years — Python's stdlib, git, ffmpeg, SQLite, jq, pandoc, PowerShell and Microsoft Learn — because drafts keep being lost to documentation URLs the model invented or that had moved. Categories are ai/automation/tips only: CONTENT_STRATEGY puts Maker at 0% of the homepage as a legacy archive, so the queue does not grow it. Interleaved so a day's five articles are not all from one section. `source` is an official page that was opened and passed checkSources when the topic was queued; the drafter is told to start from it.",
   "queue": [
     {
-      "category": "ai",
-      "topic": "Wrap pasted text in tags so a model knows what is data",
-      "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-    },
-    {
-      "category": "automation",
-      "topic": "Back up a GitHub repository with every branch",
-      "source": "https://git-scm.com/docs/git-clone"
-    },
-    {
-      "category": "ai",
-      "topic": "Show an AI reply as it is written instead of waiting",
-      "source": "https://platform.claude.com/docs/en/build-with-claude/streaming"
-    },
-    {
-      "category": "ai",
-      "topic": "Write a cron schedule from a plain sentence",
-      "source": "https://man7.org/linux/man-pages/man5/crontab.5.html"
-    },
-    {
-      "category": "automation",
-      "topic": "Fill a Word letter from a list of names",
-      "source": "https://docxtpl.readthedocs.io/en/latest/"
-    },
-    {
-      "category": "ai",
-      "topic": "Make a chart by asking for the code, not the picture",
-      "source": "https://matplotlib.org/stable/tutorials/pyplot.html"
-    },
-    {
-      "category": "tips",
-      "topic": "Freeze the header row in a long spreadsheet",
-      "source": "https://support.microsoft.com/en-us/excel/get-started/freeze-panes-to-lock-rows-and-columns"
-    },
-    {
-      "category": "automation",
-      "topic": "Save the tables on a web page with pandas",
-      "source": "https://pandas.pydata.org/docs/reference/api/pandas.read_html.html"
-    },
-    {
-      "category": "ai",
-      "topic": "Ask for a patch instead of the whole file back",
-      "source": "https://git-scm.com/docs/git-apply"
-    },
-    {
-      "category": "ai",
-      "topic": "Generate sample customers so real ones stay private",
-      "source": "https://faker.readthedocs.io/en/master/"
-    },
-    {
       "category": "automation",
       "topic": "Find the slow part of a script with a profiler",
       "source": "https://docs.python.org/3/library/profile.html"
